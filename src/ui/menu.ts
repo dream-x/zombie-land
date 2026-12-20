@@ -6,6 +6,7 @@ import { loadAccount, refreshAccount } from '../core/account';
 import { loadCityScores } from '../core/cityScores';
 import { setLang, t } from '../core/i18n';
 import type { Lang } from '../core/params';
+import { mobileGuide } from '../core/mobileGuide';
 import { loadProfile, saveProfile, type GameMode } from '../core/profile';
 import { playMusic, playSound } from '../core/audio';
 import { consumePressed, touch } from '../core/input';
@@ -155,7 +156,7 @@ export function showMenu(lang: Lang): Promise<GameMode | 'daily'> {
     };
     const head = (): string =>
       `<div class="menu-head"><div class="menu-kicker">${t('menu.kicker')}</div>` +
-      `<h1 class="menu-title">ZOMBIE LAND<span class="menu-beta">${t('menu.beta')} ${version}</span></h1><div class="menu-sub">${t('menu.tagline')}</div></div>`;
+      `<h1 class="menu-title">ZOMBIE LAND<a class="menu-beta" href="/changelog.html?lang=${current}" title="${current === 'ru' ? 'История обновлений' : 'Changelog'}">${t('menu.beta')} ${version}</a></h1><div class="menu-sub">${t('menu.tagline')}</div></div>`;
     const cast = (): string =>
       `<div class="menu-cast">` +
       CAST.map(
@@ -209,6 +210,11 @@ export function showMenu(lang: Lang): Promise<GameMode | 'daily'> {
       );
     };
     const guide = (): string => {
+      const phone = mobileGuide[current];
+      const touchGuide = touch.on
+        ? `<div class="phone-help"><div class="hud-label">${phone.title}</div><p>${phone.intro}</p>` +
+          phone.controls.map(([name, desc]) => `<p><b>${name}</b>${desc}</p>`).join('') + '</div>'
+        : '';
       const vars = { window: streak.window, max: streak.max };
       const row = ([title, text]: [string, string]): string => {
         const src = ICONS[title] ? artImage(ICONS[title])?.src : undefined;
@@ -217,7 +223,7 @@ export function showMenu(lang: Lang): Promise<GameMode | 'daily'> {
           : `<p><b>${t(title)}</b> ${t(text, vars)}</p>`;
       };
       return (
-        `<div class="howto"><div class="howto-cols">` +
+        `<div class="howto"><div class="howto-body">${touchGuide}<div class="howto-cols">` +
         HOWTO.map(
           (col) =>
             `<section>` +
@@ -225,7 +231,7 @@ export function showMenu(lang: Lang): Promise<GameMode | 'daily'> {
             `</section>`,
         ).join('') +
         `</div><div class="howto-tilde"><kbd>\`</kbd><kbd>${t('howto.tilde.alt')}</kbd><span>${t('howto.tilde')}</span></div>` +
-        `<button class="menu-play howto-back">${t('howto.back')}<kbd>Esc</kbd></button></div>`
+        `</div><button class="menu-play howto-back">${t('howto.back')}<kbd>Esc</kbd></button></div>`
       );
     };
 
@@ -240,7 +246,8 @@ export function showMenu(lang: Lang): Promise<GameMode | 'daily'> {
       if (howto) {
         const back = el.querySelector<HTMLButtonElement>('.howto-back')!;
         back.addEventListener('click', () => openHowto(false));
-        back.focus();
+        back.focus({ preventScroll: true });
+        el.scrollTop = 0;
         return;
       }
       const input = el.querySelector('input')!;

@@ -51,8 +51,7 @@ export function sendError(res: ServerResponse, e: ApiError, headers: Record<stri
   sendJson(res, e.status, { error: { code: e.code, message: e.message, ...e.extra } }, { ...headers, ...e.headers });
 }
 
-/** Тело запроса как JSON-объект. Пустое тело — {}. Ограничение размера, только application/json */
-export async function readJson(req: IncomingMessage, limit: number): Promise<Record<string, unknown>> {
+export async function readBody(req: IncomingMessage, limit: number): Promise<Buffer> {
   const declared = Number(req.headers['content-length'] ?? 0);
   if (declared > limit) throw tooLarge(limit);
   const chunks: Buffer[] = [];
@@ -62,14 +61,20 @@ export async function readJson(req: IncomingMessage, limit: number): Promise<Rec
     if (size > limit) throw tooLarge(limit);
     chunks.push(chunk);
   }
-  if (size === 0) return {};
+  return Buffer.concat(chunks, size);
+}
+
+/** Тело запроса как JSON-объект. Пустое тело — {}. Ограничение размера, только application/json */
+export async function readJson(req: IncomingMessage, limit: number): Promise<Record<string, unknown>> {
+  const raw = await readBody(req, limit);
+  if (!raw.length) return {};
   const type = String(req.headers['content-type'] ?? '');
   if (!/^application\/json\s*(;|$)/i.test(type)) {
     throw new ApiError(415, 'unsupported_media_type', 'Request body must be application/json');
   }
   let value: unknown;
   try {
-    value = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    value = JSON.parse(raw.toString('utf8'));
   } catch {
     throw new ApiError(400, 'invalid_json', 'Request body is not valid JSON');
   }

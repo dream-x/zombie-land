@@ -20,13 +20,14 @@ export interface SiteCtx {
 }
 
 export type PageId =
-  'landing' | 'login' | 'account' | 'leaderboard' | 'terms' | 'privacy' | 'cookies' | 'consent' | 'notfound';
+  'landing' | 'login' | 'account' | 'leaderboard' | 'changelog' | 'terms' | 'privacy' | 'cookies' | 'consent' | 'notfound';
 
 export const PAGE_PATH: Record<PageId, string> = {
   landing: '/',
   login: '/login.html',
   account: '/account.html',
   leaderboard: '/leaderboard.html',
+  changelog: '/changelog.html',
   terms: '/legal/terms.html',
   privacy: '/legal/privacy.html',
   cookies: '/legal/cookies.html',

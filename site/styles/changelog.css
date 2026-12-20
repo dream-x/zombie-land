@@ -1,0 +1,24 @@
+.updates { max-width: 1030px; }
+.updates .page-title { font-size: clamp(32px, 6vw, 72px); margin-bottom: 24px; }
+.author-note { margin: 0 0 36px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 20px; }
+.author-note strong { font: 18px var(--display); text-transform: uppercase; color: var(--yellow); }
+.author-note a { color: var(--paper); overflow-wrap: anywhere; }
+.release { display: grid; grid-template-columns: minmax(150px, 23%) 1fr; margin-bottom: 24px; scroll-margin-top: 20px; }
+.release-tag { padding: 24px; background: var(--paper-shade); border-right: 2px dashed var(--ink); }
+.release:first-of-type .release-tag, .release:target .release-tag { background: var(--yellow); }
+.release-tag a { font: 28px var(--display); color: var(--ink); text-decoration: none; }
+.release-tag a:hover { text-decoration: underline; }
+.release-tag time { display: block; font-size: 17px; font-weight: 700; }
+.release-copy { padding: 24px; }
+.release-copy h2 { font: 400 clamp(22px, 3vw, 32px)/1.1 var(--display); text-transform: uppercase; margin: 0; }
+.release-copy .rules { margin: 14px 0 0; }
+.release-copy .btn { margin: 12px 0 4px; }
+@media (max-width: 660px) {
+  .release { grid-template-columns: 1fr; }
+  .release-tag { display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 10px 16px; border-right: 0; border-bottom: 2px dashed var(--ink); }
+  .release-tag a { font-size: 21px; }
+  .release-copy { padding: 18px 16px; }
+  .release-copy .rules li { padding-left: 22px; }
+  .release-copy .btn { font-size: 16px; }
+}

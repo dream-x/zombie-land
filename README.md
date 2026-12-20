@@ -4,6 +4,8 @@
 
 **[Play in your browser](https://zombiezavod.lol/play.html?lang=en)** · [Cities & Daily Run](https://zombiezavod.lol/play.html?mode=city&lang=en) · [Leaderboard](https://zombiezavod.lol/leaderboard.html?lang=en) · [По-русски](README.ru.md)
 
+[Changelog](https://zombiezavod.lol/changelog.html?lang=en) · [Email the author](mailto:hello@zombiezavod.lol)
+
 You’re a courier with a crowbar, a shotgun and an Uzi. Your backpack might hold a piano, a coffin or a very unhappy aquarium. Get it past the horde. Hits from behind dent the cargo three times as much, and the customer pays for what arrives.
 
 Free to play on desktop and mobile. No installation or account required. Sign in by email to post scores to the shared leaderboard.

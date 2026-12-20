@@ -17,6 +17,7 @@ import {
   sendJson,
 } from './http.ts';
 import type { Mailer } from './mail.ts';
+import { receiveMail } from './inbound.ts';
 import { submitScore, topScores } from './scores.ts';
 import { serveStatic } from './static.ts';
 import { MODES } from './validate.ts';
@@ -92,6 +93,12 @@ export function createApp(input: Omit<Deps, 'now' | 'log'> & Partial<Pick<Deps, 
       const L = config.limits;
       const wait = perIp.hit(ipBucket(ip), deps.now(), L.apiPerIpMinute, L.apiRateKeys);
       if (wait !== null) throw rateLimited(wait);
+    }
+    // Только этот маршрут принимает серверные уведомления без браузерного Origin.
+    if (url.pathname === '/api/mail/inbound' && config.inbound && req.method === 'POST') {
+      await receiveMail(req, config.inbound, deps.now());
+      sendJson(res, 200, { ok: true });
+      return;
     }
     const route = ROUTES[url.pathname];
     if (!route) throw new ApiError(404, 'not_found', 'No such API endpoint');

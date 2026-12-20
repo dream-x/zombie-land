@@ -100,6 +100,16 @@ await test('меню: «Играть» пальцем запускает заб�
   ok(await ph.page.locator('#touch .tbtns button').first().isVisible(), 'кнопки E / пауза не видны в игре');
 });
 
+await test('телефон: в памятке видны жесты и можно вернуться к игре', async (ph) => {
+  await ph.page.setViewportSize({ width: 568, height: 320 });
+  await ph.open('bot=1');
+  hitOk(await ph.tap('.menu-howto-btn'), 'Как играть');
+  ok(await ph.page.locator('.phone-help').isVisible(), 'нет памятки для телефона');
+  hitOk(await ph.tap('.howto-back'), 'Понятно');
+  hitOk(await ph.tap('.menu-play'), 'Играть');
+  await until(ph, async () => (await ph.peek())?.scene === 'level', 'после памятки игра не запустилась');
+});
+
 await test('левый стик ведёт героя, правый стреляет', async (ph) => {
   await ph.open('gym=level&seed=3&bot=1');
   const a = await ph.peek();
@@ -200,11 +210,19 @@ await test('города, смерть: «Заново» пальцем', async 
   await until(ph, async () => { const s = await ph.peek(); return s.player.alive; }, 'поход не начался заново');
 });
 
-await test('вертикально — просьба повернуть телефон', async (ph) => {
-  await ph.open('gym=level&seed=3');
+await test('вертикально — пауза до нажатия «Продолжить»', async (ph) => {
+  await ph.open('gym=level&seed=3&bot=1');
   ok(!(await ph.page.locator('#rotate').isVisible()), 'заглушка видна в горизонтальном положении');
   await ph.page.setViewportSize({ width: 390, height: 844 });
   await until(ph, () => ph.page.locator('#rotate').isVisible(), 'заглушки нет');
+  await until(ph, () => ph.page.locator('.pause-ov').isVisible(), 'игра не встала на паузу');
+  const frozen = (await ph.peek()).runTime;
+  await ph.page.waitForTimeout(500);
+  await ph.page.setViewportSize({ width: 844, height: 390 });
+  await until(ph, async () => !(await ph.page.locator('#rotate').isVisible()), 'заглушка осталась');
+  ok((await ph.peek()).runTime === frozen, 'игра продолжилась сама');
+  hitOk(await ph.tap('.pause-ov [data-a="resume"]'), 'Продолжить');
+  await until(ph, async () => (await ph.peek()).runTime > frozen, 'игра не возобновилась');
 });
 
 // компьютер: сенсорный слой не должен вмешиваться

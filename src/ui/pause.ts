@@ -299,6 +299,7 @@ export function createPause(hooks: PauseHooks): { gate(): boolean; destroy(): vo
   btn('resume').addEventListener('click', () => set(false));
   btn('restart').addEventListener('click', () => arm('restart'));
   btn('menu').addEventListener('click', () => arm('menu'));
+  const portrait = window.matchMedia('(orientation: portrait)');
   const onBlur = (): void => set(true);
   window.addEventListener('blur', onBlur);
   window.addEventListener('keydown', onKey, true);
@@ -308,6 +309,8 @@ export function createPause(hooks: PauseHooks): { gate(): boolean; destroy(): vo
     gate() {
       if (consumePressed('lab')) set(true, 'lab');
       if (consumePressed('pause')) set(!paused);
+      // Пока поле закрыто экраном поворота, бой и таймеры стоят. Продолжение только вручную.
+      if (touch.on && portrait.matches) set(true);
       return paused;
     },
     destroy() {

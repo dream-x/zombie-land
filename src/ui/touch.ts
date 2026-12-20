@@ -158,10 +158,12 @@ function mount(): void {
   };
   layer.addEventListener('touchend', end);
   layer.addEventListener('touchcancel', end);
-  window.addEventListener('blur', () => {
+  const releaseBoth = (): void => {
     release(move);
     release(aim);
-  });
+  };
+  window.addEventListener('blur', releaseBoth);
+  window.matchMedia('(orientation: portrait)').addEventListener('change', releaseBoth);
   layer.querySelector('[data-full]')?.addEventListener('click', () => {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void document.documentElement.requestFullscreen?.().catch(() => undefined);

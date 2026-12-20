@@ -397,6 +397,7 @@ try {
     '/legal/privacy.html?lang=en',
     '/legal/cookies.html?lang=ru',
     '/nope',
+    '/changelog.html?lang=ru',
     '/play.html?lang=ru',
     '/play.html?gym=city&seed=14&level=2&lang=ru',
   ];

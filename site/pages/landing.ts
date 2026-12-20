@@ -1,5 +1,6 @@
 // Лендинг: продаёт игру. Разметка — чистая функция (её же вызывает сборка для статической версии);
 // mountLanding вешает поведение: копирование ссылки, «выдать ещё город», просмотр кадров, блок входа.
+import { mobileGuide } from '../../src/core/mobileGuide';
 import { loadAccount } from '../../src/core/account';
 import { generateBoss } from '../../src/systems/bossGen';
 import { generateStory } from '../../src/systems/storyGen';
@@ -65,6 +66,7 @@ const keys = (s: string): string =>
 export function renderLanding(ctx: SiteCtx): string {
   const L = ctx.lang;
   const t = text(L).landing;
+  const phone = mobileGuide[L];
   const shots: Shot[] = ['swarm', 'exit', 'deal', 'brief', 'boss', 'dead'];
   return (
     // Герой: большой плакат с названием, жёлтым клином и кадром
@@ -74,7 +76,7 @@ export function renderLanding(ctx: SiteCtx): string {
     `<p class="hero-slogan wedge">${t.slogan}</p>` +
     `<div class="hero-body"><div class="hero-copy"><p class="hero-lead">${t.lead}</p>` +
     `<div class="hero-cta desk-only"><a class="btn btn-big" href="/play.html?lang=${L}">${t.cta}</a><p class="note">${t.ctaNote} <a href="#how">${t.howTitle}</a></p></div>` +
-    `<div class="hero-mobile touch-only"><a class="btn btn-big" href="/play.html?lang=${L}">${t.cta}</a><p>${t.mobileNote}</p>` +
+    `<div class="hero-mobile touch-only"><a class="btn btn-big" href="/play.html?lang=${L}">${t.cta}</a><p>${t.mobileNote}</p><a class="phone-jump" href="#mobile">${phone.title}</a>` +
     `<button type="button" class="btn" data-copy-link>${t.copyLink}</button> <span class="note" role="status" data-copy-status></span></div>` +
     `</div><figure class="hero-shot">${img('swarm', L, t.heroAlt, '(min-width: 900px) 56vw, 100vw', true)}` +
     `<span class="stamp" aria-hidden="true">${t.stamp}</span></figure></div>` +
@@ -122,6 +124,8 @@ export function renderLanding(ctx: SiteCtx): string {
     `</ul><dialog class="lightbox" aria-label="${esc(t.galleryTitle)}"><form method="dialog"><button class="lightbox-close btn btn-paper" aria-label="✕">✕</button></form><img alt="" /></dialog></section>` +
     // Как играть: цель режимов, управление, тильда — настройки, оружие, серия, улучшения
     `<section class="howto wrap" id="how" aria-labelledby="how-title"><h2 id="how-title" class="section-title">${t.howTitle}</h2>` +
+    `<section class="poster phone-guide" id="mobile" aria-labelledby="mobile-title"><h3 class="band" id="mobile-title">${phone.title}</h3>` +
+    `<p>${phone.intro}</p><dl class="how-list">${phone.controls.map(([name, desc]) => `<div><dt>${name}</dt><dd>${desc}</dd></div>`).join('')}</dl></section>` +
     `<div class="how-grid">` +
     `<div class="poster how-goal"><h3 class="band">${t.goalTitle}</h3><dl class="how-list">` +
     t.goals.map(([m, d]) => `<div><dt>${m}</dt><dd>${d}</dd></div>`).join('') +

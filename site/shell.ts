@@ -1,3 +1,4 @@
+import { AUTHOR_EMAIL } from '../src/core/contact';
 import { version } from '../package.json';
 // Общая оболочка страниц: <head>-метаданные, шапка, подвал, баннер и центр настроек cookie. Только строки — без DOM.
 import { NOINDEX, PAGE_PATH, siteOrigin, unfilled, type PageId, type SiteCtx } from './ctx';
@@ -60,10 +61,11 @@ function header(ctx: SiteCtx, page: PageId): string {
     `<a class="skip" href="#main">${t.skip}</a>` +
     `<header class="top"><div class="wrap top-row">` +
     `<a class="logo" href="/" aria-label="${esc(t.home)}"${cur('landing')}><span>Zombie</span><span>Land</span></a>` +
-    `<span class="beta" title="${ctx.lang === 'ru' ? 'Игра в разработке: возможны ошибки и сброс рекордов' : 'Work in progress: expect bugs and score resets'}">${ctx.lang === 'ru' ? 'Бета' : 'Beta'} ${version}</span>` +
+    `<a class="beta" href="/changelog.html?lang=${ctx.lang}" aria-label="${t.changes} ${version}" title="${ctx.lang === 'ru' ? 'Игра в разработке: возможны ошибки и сброс рекордов' : 'Work in progress: expect bugs and score resets'}">${ctx.lang === 'ru' ? 'Бета' : 'Beta'} ${version}</a>` +
     `<nav class="nav" aria-label="${esc(t.menu)}">` +
-    `<a class="nav-play" href="/play.html">${t.play}</a>` +
+    `<a class="nav-play" href="/play.html?lang=${ctx.lang}">${t.play}</a>` +
     `<a href="/leaderboard.html"${cur('leaderboard')}>${t.scores}</a>` +
+    `<a href="/changelog.html?lang=${ctx.lang}"${cur('changelog')}>${t.changes}</a>` +
     `<a href="/login.html" data-account${cur('login')}${cur('account')}>${t.login}</a>` +
     `<button type="button" class="nav-lang" data-lang aria-label="${esc(t.langLabel)}" lang="${ctx.lang === 'ru' ? 'en' : 'ru'}">${t.langSwitch}</button>` +
     `</nav></div></header>`
@@ -83,10 +85,11 @@ function footer(ctx: SiteCtx): string {
     `<nav class="foot-docs" aria-label="${esc(f.docs)}"><ul>${docs}` +
     `<li><button type="button" class="linklike" data-cookie-settings>${f.cookieSettings}</button></li></ul></nav>` +
     `<div class="foot-notes">` +
+    `<p class="foot-author"><a href="mailto:${AUTHOR_EMAIL}">${t.nav.contact} · ${AUTHOR_EMAIL}</a></p>` +
     `<p>${f.made} ${f.age}</p>` +
     `<p>${f.music} ${f.fonts}</p>` +
     (unfilled(ctx.op).length ? '' : `<p>${fmt(f.operator, { name: esc(ctx.op.name) })}</p>`) +
-    `<p class="foot-build">${fmt(f.build, { v: esc(ctx.build.version), c: esc(ctx.build.commit), d: date })}</p>` +
+    `<p class="foot-build"><a href="/changelog.html?lang=${ctx.lang}">${t.nav.changes}</a> · ${fmt(f.build, { v: esc(ctx.build.version), c: esc(ctx.build.commit), d: date })}</p>` +
     `</div></div></footer>`
   );
 }

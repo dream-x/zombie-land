@@ -106,6 +106,7 @@ export interface Config {
   trustProxy: boolean;
   /** каталог готовой сборки; null — статику не отдаём */
   staticDir: string | null;
+  inbound?: { apiKey: string; secret: string; to: string };
   mail: {
     mode: 'outbox' | 'smtp';
     from: string;
@@ -180,6 +181,16 @@ export function loadConfig(env: Env): Config {
   const codeInSubject = env.MAIL_CODE_IN_SUBJECT ?? '1';
   if (codeInSubject !== '0' && codeInSubject !== '1') throw new Error('MAIL_CODE_IN_SUBJECT must be 0 or 1');
 
+  let inbound: Config['inbound'];
+  if (env.RESEND_WEBHOOK_SECRET || env.AUTHOR_FORWARD_TO) {
+    const secret = env.RESEND_WEBHOOK_SECRET ?? '';
+    const apiKey = env.RESEND_API_KEY || (env.SMTP_HOST === 'smtp.resend.com' ? env.SMTP_PASS : '');
+    const to = env.AUTHOR_FORWARD_TO?.trim() ?? '';
+    if (!apiKey || !/^whsec_[A-Za-z0-9+/=]{24,}$/.test(secret) || !/^[^@,;<>\s]+@[^@,;<>\s]+\.[^@,;<>\s]+$/.test(to) ||
+        to.toLowerCase().endsWith('@zombiezavod.lol')) throw new Error('Invalid Resend inbound mail configuration');
+    inbound = { apiKey, secret, to };
+  }
+
   const staticDir = env.STATIC_DIR ? path.resolve(env.STATIC_DIR) : production ? path.join(ROOT, 'dist') : null;
 
   return {
@@ -203,6 +214,7 @@ export function loadConfig(env: Env): Config {
     secret: secret || randomBytes(32).toString('hex'),
     trustProxy: env.TRUST_PROXY === '1',
     staticDir,
+    inbound,
     mail: {
       mode,
       from: env.MAIL_FROM || 'Zombie Land <no-reply@example.com>',

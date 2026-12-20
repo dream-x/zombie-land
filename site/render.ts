@@ -3,6 +3,7 @@
 import { fileOf, pagesFor, type PageId, type SiteCtx } from './ctx';
 import { renderAccount } from './pages/account';
 import { renderLanding } from './pages/landing';
+import { renderChangelog } from './pages/changelog';
 import { renderLeaderboard } from './pages/leaderboard';
 import { renderLegal } from './pages/legal';
 import { renderLogin } from './pages/login';
@@ -15,6 +16,7 @@ const RENDER: Partial<Record<PageId, (ctx: SiteCtx) => string>> = {
   login: renderLogin,
   account: renderAccount,
   leaderboard: renderLeaderboard,
+  changelog: renderChangelog,
   terms: renderLegal('terms'),
   privacy: renderLegal('privacy'),
   cookies: renderLegal('cookies'),

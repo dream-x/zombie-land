@@ -162,3 +162,16 @@
   html.touch .menu-lab { height: 54vh; }
   html.touch .menu-settings { max-height: 50vh; overflow-y: auto; }
 }
+
+.menu-title .menu-beta { text-decoration: none; cursor: pointer; }
+.menu-title .menu-beta:hover { background: var(--paper); }
+.phone-help { display: grid; grid-template-columns: 1fr 1fr; gap: .4em 1.2em; }
+.phone-help .hud-label, .phone-help > p:first-of-type { grid-column: 1 / -1; }
+.phone-help b { display: block; font-family: 'Russo One', sans-serif; color: #aa1d1d; }
+.phone-help p { margin: .2em 0; }
+html.touch .menu-howto { display: flex; flex-direction: column; overflow: hidden; }
+html.touch .menu-howto .howto { display: flex; flex-direction: column; min-height: 0; }
+html.touch .menu-howto .howto-body { overflow-y: auto; overscroll-behavior: contain; padding: 0 2px; }
+html.touch .howto-back { flex-shrink: 0; margin-top: .55em; }
+html.touch .howto-cols { grid-template-columns: 1fr; }
+html.touch .howto-tilde { display: none; }

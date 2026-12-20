@@ -4,6 +4,8 @@
 
 **[Играть в браузере](https://zombiezavod.lol/play.html?lang=ru)** · [Города и рейс дня](https://zombiezavod.lol/play.html?mode=city&lang=ru) · [Таблица рекордов](https://zombiezavod.lol/leaderboard.html?lang=ru) · [English](README.md)
 
+[История обновлений](https://zombiezavod.lol/changelog.html?lang=ru) · [Написать автору](mailto:hello@zombiezavod.lol)
+
 Ты курьер. В руках монтировка, за спиной посылка. Сегодня это может быть пианино, гроб в разобранном виде или аквариум с пираньями. Довези груз сквозь орду зомби. Удар в спину мнёт посылку втрое сильнее, а платят за то, что доехало.
 
 Играть можно бесплатно с компьютера и телефона. Вход по почте нужен только для общей таблицы рекордов.

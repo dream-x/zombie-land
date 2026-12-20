@@ -6,6 +6,10 @@ import { createApi, normalizeBoard, type Consent } from '../site/api';
 import { allowed, markSynced, needsSync, readChoice, saveChoice, type KV } from '../site/consent';
 import { createChoiceSync } from '../site/consentSync';
 import { operatorFor, siteOrigin, unfilled } from '../site/ctx';
+import { version } from '../package.json';
+import { AUTHOR_EMAIL } from '../src/core/contact';
+import { releases, renderChangelog } from '../site/pages/changelog';
+import { renderStatic } from '../site/render';
 import { legalDoc } from '../site/legal/docs';
 import { STORAGE } from '../site/legal/kit';
 import { createMockApi, MOCK_CODE, mockFetch } from '../site/mock/api';
@@ -256,4 +260,20 @@ test('late account responses cannot undo logout or clear a newer account', async
   saveAccount({ id: 'new', name: 'New' });
   expect(await submit).toBe('not-sent');
   expect(loadAccount()?.id).toBe('new');
+});
+
+test('public changelog matches this build, links to the mobile guide and displays the contact alias', () => {
+  expect(releases[0].version).toBe(version);
+  expect(new Set(releases.map((r) => r.version)).size).toBe(releases.length);
+  for (const lang of ['ru', 'en'] as const) {
+    const ctx = { lang, region: 'intl' as const, op: operatorFor('intl'), draft: true, build: { version, commit: 'test', date: '2026-12-20' } };
+    const html = renderChangelog(ctx);
+    expect(html).toContain('mailto:' + AUTHOR_EMAIL);
+    expect(html).toContain('/?lang=' + lang + '#mobile');
+    for (const r of releases) expect(html).toContain('id="v' + r.version + '"');
+    const { body } = renderStatic('landing', ctx);
+    expect(body).toContain('id="mobile"');
+    expect(body).toContain('href="/changelog.html?lang=' + lang + '"');
+    expect(body).toContain('mailto:' + AUTHOR_EMAIL);
+  }
 });
