@@ -1,0 +1,10 @@
+[
+  {
+    "t": 2.0,
+    "eval": "(() => { const g = window.__GAME__; const w = g.city().world; const p = w.player; const a = w.arena; const open = (cx, cy) => { for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 4; x <= cx + 4; x++) if (x < 1 || y < 1 || x >= a.w - 1 || y >= a.h - 1 || a.solid[y * a.w + x]) return false; return true; }; const pcx = Math.floor(p.x / 16), pcy = Math.floor(p.y / 16); let best = null; for (let r = 0; r < 40 && !best; r++) for (let cy = pcy - r; cy <= pcy + r && !best; cy++) for (let cx = pcx - r; cx <= pcx + r && !best; cx++) if (open(cx, cy)) best = [cx, cy]; if (best) { p.x = (best[0] + 0.5) * 16; p.y = (best[1] + 0.5) * 16; } const kinds = ['fatty', 'fatty', 'shambler', 'runner', 'shambler', 'runner']; const spots = [[18, -9], [18, 9], [26, 0], [14, -16], [14, 16], [12, 0]]; for (let i = 0; i < 6; i++) w.zombies.push({ id: w.nextId++, kind: kinds[i], x: p.x + spots[i][0], y: p.y + spots[i][1], r: 5, hp: 1, maxHp: 1, angle: 0, state: 'chase', stateTime: 0, knockX: 0, knockY: 0, attackTimer: 0 }); g.bot(p.x, p.y, p.x + 40, p.y); return best; })()"
+  },
+  {
+    "t": 2.6,
+    "eval": "(() => { const g = window.__GAME__; const p = g.city().world.player; g.bot(p.x - 50, p.y); })()"
+  }
+]

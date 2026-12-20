@@ -1,0 +1,10 @@
+{
+  "radius": 36,
+  "pool": {
+    "doubleBarrel": { "shotgunPellets": 2, "shotgunCooldown": 1.5 },
+    "diet": { "playerSpeed": 1.2, "maxHpAdd": -30 },
+    "greed": { "scoreMul": 1.5, "medkitHeal": 0.5 },
+    "berserk": { "crowbarDamage": 2, "ammoPickup": 0.5 },
+    "loud": { "uziPickup": 2, "zombieSpeed": 1.15 }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "offer": 3,
+  "bank": {
+    "hp": { "max": 3, "heal": 30, "mods": { "maxHpAdd": 30 } },
+    "reach": { "max": 3, "mods": { "crowbarRange": 1.22, "crowbarArc": 1.15 } },
+    "heavy": { "max": 3, "mods": { "crowbarDamage": 1.5 } },
+    "pellets": { "max": 3, "mods": { "shotgunPellets": 1.4 } },
+    "pump": { "max": 3, "mods": { "shotgunCooldown": 0.7 } },
+    "uzi": { "max": 3, "mods": { "uziMaxAmmo": 1.5, "uziPickup": 1.4 } },
+    "speed": { "max": 3, "mods": { "playerSpeed": 1.13 } },
+    "medkit": { "max": 3, "mods": { "medkitHeal": 1.6 } },
+    "scavenger": { "max": 2, "mods": { "crowbarAmmoAdd": 0.2 } },
+    "guard": { "max": 2, "mods": { "crowbarGuard": 0.2 } },
+    "blast": { "max": 3, "mods": { "crowbarBlast": 0.18 } },
+    "kit": { "max": 2, "kit": ["medkit", "shells", "uziAmmo"] },
+    "magnet": { "max": 2, "mods": { "magnet": 3 } },
+    "vampire": { "max": 2, "mods": { "vampire": 1 } }
+  }
+}

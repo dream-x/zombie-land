@@ -1,0 +1,12 @@
+[
+  {"t": 0.05, "eval": "window.__GAME__.autoAim = true"},
+  {"t": 0.3, "keydown": "Space"},
+  {"t": 3.2, "eval": "window.__GAME__.city().world.bosses.forEach((b) => (b.hp = 1))"},
+  {"t": 3.8, "eval": "window.__GAME__.city().world.bosses.forEach((b) => (b.hp = 1))"},
+  {"t": 4.4, "eval": "window.__GAME__.city().world.bosses.forEach((b) => (b.hp = 1))"},
+  {"t": 5.0, "eval": "window.__GAME__.city().world.bosses.forEach((b) => (b.hp = 1))"},
+  {"t": 5.6, "eval": "window.__GAME__.city().world.bosses.forEach((b) => (b.hp = 1))"},
+  {"t": 9.0, "key": "Enter"},
+  {"t": 10.5, "key": "Enter"},
+  {"t": 11.0, "key": "KeyD", "hold": 1.5}
+]

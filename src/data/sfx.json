@@ -1,0 +1,867 @@
+{
+  "decoy": {
+    "gain": 0.19,
+    "minGap": 120,
+    "layers": [
+      { "wave": "triangle", "f0": 740, "f1": 710, "dur": 0.14, "gain": 0.85 },
+      { "wave": "sine", "f0": 990, "f1": 940, "dur": 0.22, "delay": 0.08, "gain": 0.7 }
+    ]
+  },
+  "decoyPop": {
+    "gain": 0.3,
+    "layers": [
+      { "wave": "triangle", "f0": 360, "f1": 60, "dur": 0.32, "gain": 0.95 },
+      { "wave": "noise", "dur": 0.19, "gain": 0.6, "filter": "bp", "c0": 2600, "c1": 420, "q": 1.4 }
+    ]
+  },
+  "swing": {
+    "gain": 0.5,
+    "jitter": 0.1,
+    "minGap": 60,
+    "layers": [
+      {
+        "wave": "noise",
+        "dur": 0.17,
+        "attack": 0.06,
+        "gain": 1,
+        "filter": "bp",
+        "c0": 500,
+        "c1": 2600,
+        "q": 1.5
+      },
+      {
+        "wave": "sine",
+        "f0": 220,
+        "f1": 420,
+        "dur": 0.12,
+        "attack": 0.05,
+        "gain": 0.15
+      }
+    ]
+  },
+  "crowbarHit": {
+    "gain": 0.6,
+    "jitter": 0.06,
+    "minGap": 50,
+    "layers": [
+      {
+        "wave": "square",
+        "f0": 830,
+        "f1": 790,
+        "dur": 0.16,
+        "gain": 0.35,
+        "bits": 4
+      },
+      {
+        "wave": "square",
+        "f0": 1247,
+        "f1": 1210,
+        "dur": 0.11,
+        "gain": 0.22,
+        "bits": 4
+      },
+      {
+        "wave": "triangle",
+        "f0": 2110,
+        "f1": 2060,
+        "dur": 0.07,
+        "gain": 0.18
+      },
+      {
+        "wave": "sine",
+        "f0": 150,
+        "f1": 45,
+        "dur": 0.16,
+        "gain": 1
+      },
+      {
+        "wave": "noise",
+        "crush": 3,
+        "dur": 0.04,
+        "gain": 0.5,
+        "filter": "lp",
+        "c0": 5000,
+        "c1": 800
+      },
+      {
+        "wave": "sine",
+        "f0": 150,
+        "f1": 45,
+        "dur": 0.14,
+        "gain": 1.0
+      }
+    ]
+  },
+  "shotgun": {
+    "gain": 0.6,
+    "jitter": 0.05,
+    "minGap": 80,
+    "layers": [
+      {
+        "wave": "sine",
+        "f0": 170,
+        "f1": 32,
+        "dur": 0.42,
+        "gain": 1.1
+      },
+      {
+        "wave": "square",
+        "f0": 110,
+        "f1": 28,
+        "dur": 0.2,
+        "gain": 0.35,
+        "bits": 3,
+        "filter": "lp",
+        "c0": 1200,
+        "c1": 150
+      },
+      {
+        "wave": "noise",
+        "crush": 4,
+        "dur": 0.26,
+        "gain": 0.95,
+        "filter": "lp",
+        "c0": 7000,
+        "c1": 350
+      },
+      {
+        "wave": "noise",
+        "crush": 10,
+        "delay": 0.08,
+        "dur": 0.55,
+        "attack": 0.03,
+        "gain": 0.22,
+        "filter": "lp",
+        "c0": 1100,
+        "c1": 180
+      }
+    ]
+  },
+  "uzi": {
+    "gain": 0.15,
+    "jitter": 0.07,
+    "minGap": 30,
+    "layers": [
+      {
+        "wave": "square",
+        "f0": 760,
+        "f1": 240,
+        "dur": 0.04,
+        "gain": 0.55,
+        "bits": 4
+      },
+      {
+        "wave": "noise",
+        "crush": 2,
+        "dur": 0.03,
+        "gain": 0.8,
+        "filter": "hp",
+        "c0": 1800,
+        "c1": 3500
+      },
+      {
+        "wave": "sine",
+        "f0": 190,
+        "f1": 80,
+        "dur": 0.045,
+        "gain": 0.6
+      }
+    ]
+  },
+  "empty": {
+    "gain": 0.22,
+    "minGap": 80,
+    "layers": [
+      {
+        "wave": "square",
+        "f0": 1900,
+        "f1": 1500,
+        "dur": 0.018,
+        "gain": 0.6
+      },
+      {
+        "wave": "triangle",
+        "f0": 420,
+        "f1": 300,
+        "delay": 0.045,
+        "dur": 0.03,
+        "gain": 0.8
+      }
+    ]
+  },
+  "weaponSwitch": {
+    "gain": 0.45,
+    "minGap": 60,
+    "layers": [
+      {
+        "wave": "noise",
+        "crush": 2,
+        "dur": 0.025,
+        "gain": 0.8,
+        "filter": "bp",
+        "c0": 3200,
+        "c1": 2200,
+        "q": 2
+      },
+      {
+        "wave": "square",
+        "f0": 420,
+        "f1": 640,
+        "delay": 0.05,
+        "dur": 0.05,
+        "gain": 0.5,
+        "bits": 4
+      },
+      {
+        "wave": "noise",
+        "crush": 2,
+        "delay": 0.1,
+        "dur": 0.02,
+        "gain": 0.6,
+        "filter": "hp",
+        "c0": 2500,
+        "c1": 2500
+      }
+    ]
+  },
+  "zombieHit": {
+    "gain": 0.5,
+    "jitter": 0.14,
+    "minGap": 40,
+    "layers": [
+      {
+        "wave": "noise",
+        "crush": 5,
+        "dur": 0.075,
+        "gain": 0.9,
+        "filter": "lp",
+        "c0": 2200,
+        "c1": 450
+      },
+      {
+        "wave": "square",
+        "f0": 230,
+        "f1": 95,
+        "dur": 0.065,
+        "gain": 0.45,
+        "bits": 3
+      }
+    ]
+  },
+  "zombieDie": {
+    "gain": 0.6,
+    "jitter": 0.16,
+    "minGap": 45,
+    "layers": [
+      {
+        "wave": "noise",
+        "crush": 6,
+        "dur": 0.13,
+        "attack": 0.01,
+        "gain": 1,
+        "filter": "bp",
+        "c0": 280,
+        "c1": 1700,
+        "q": 6
+      },
+      {
+        "wave": "noise",
+        "crush": 8,
+        "delay": 0.09,
+        "dur": 0.22,
+        "attack": 0.02,
+        "gain": 0.9,
+        "filter": "bp",
+        "c0": 1500,
+        "c1": 220,
+        "q": 5
+      },
+      {
+        "wave": "saw",
+        "f0": 170,
+        "f1": 48,
+        "dur": 0.26,
+        "gain": 0.35,
+        "bits": 3,
+        "filter": "lp",
+        "c0": 900,
+        "c1": 200,
+        "lfoRate": 34,
+        "lfoDepth": 0.18
+      }
+    ]
+  },
+  "zombieWindup": {
+    "gain": 0.55,
+    "jitter": 0.05,
+    "minGap": 60,
+    "layers": [
+      {
+        "wave": "saw",
+        "f0": 68,
+        "f1": 196,
+        "dur": 0.34,
+        "attack": 0.09,
+        "hold": 0.18,
+        "gain": 0.8,
+        "bits": 4,
+        "filter": "lp",
+        "c0": 700,
+        "c1": 2400,
+        "lfoRate": 27,
+        "lfoDepth": 0.1
+      },
+      {
+        "wave": "square",
+        "f0": 34,
+        "f1": 98,
+        "dur": 0.34,
+        "attack": 0.09,
+        "hold": 0.18,
+        "gain": 0.4
+      },
+      {
+        "wave": "noise",
+        "crush": 12,
+        "dur": 0.32,
+        "attack": 0.2,
+        "gain": 0.25,
+        "filter": "bp",
+        "c0": 400,
+        "c1": 1600,
+        "q": 2
+      }
+    ]
+  },
+  "spit": {
+    "gain": 0.45,
+    "jitter": 0.1,
+    "minGap": 50,
+    "layers": [
+      {
+        "wave": "noise",
+        "crush": 3,
+        "dur": 0.12,
+        "attack": 0.01,
+        "gain": 0.9,
+        "filter": "bp",
+        "c0": 2800,
+        "c1": 650,
+        "q": 3
+      },
+      {
+        "wave": "sine",
+        "f0": 980,
+        "f1": 260,
+        "dur": 0.11,
+        "gain": 0.45
+      }
+    ]
+  },
+  "playerHurt": {
+    "gain": 0.6,
+    "jitter": 0.06,
+    "minGap": 80,
+    "layers": [
+      {
+        "wave": "square",
+        "f0": 340,
+        "f1": 105,
+        "dur": 0.2,
+        "gain": 0.6,
+        "bits": 3
+      },
+      {
+        "wave": "saw",
+        "f0": 170,
+        "f1": 60,
+        "dur": 0.22,
+        "gain": 0.45
+      },
+      {
+        "wave": "noise",
+        "crush": 6,
+        "dur": 0.09,
+        "gain": 0.7,
+        "filter": "lp",
+        "c0": 3000,
+        "c1": 600
+      }
+    ]
+  },
+  "playerDie": {
+    "gain": 0.6,
+    "minGap": 500,
+    "layers": [
+      {
+        "wave": "saw",
+        "f0": 440,
+        "f1": 26,
+        "dur": 1.15,
+        "hold": 0.5,
+        "gain": 0.6,
+        "bits": 4,
+        "filter": "lp",
+        "c0": 3200,
+        "c1": 180,
+        "lfoRate": 7,
+        "lfoDepth": 0.05
+      },
+      {
+        "wave": "square",
+        "f0": 220,
+        "f1": 13,
+        "dur": 1.15,
+        "hold": 0.5,
+        "gain": 0.3,
+        "lfoRate": 7,
+        "lfoDepth": 0.05
+      },
+      {
+        "wave": "noise",
+        "crush": 2,
+        "dur": 1.05,
+        "attack": 0.02,
+        "gain": 0.22,
+        "filter": "lp",
+        "c0": 6000,
+        "c1": 250
+      },
+      {
+        "wave": "sine",
+        "f0": 90,
+        "f1": 30,
+        "delay": 0.95,
+        "dur": 0.25,
+        "gain": 0.8
+      }
+    ]
+  },
+  "pickupAmmo": {
+    "gain": 0.4,
+    "jitter": 0.03,
+    "minGap": 50,
+    "layers": [
+      {
+        "wave": "square",
+        "f0": 660,
+        "steps": [1, 1.5],
+        "stepDur": 0.05,
+        "dur": 0.15,
+        "hold": 0.06,
+        "gain": 0.7
+      },
+      {
+        "wave": "noise",
+        "crush": 2,
+        "dur": 0.02,
+        "gain": 0.4,
+        "filter": "hp",
+        "c0": 3000,
+        "c1": 3000
+      }
+    ]
+  },
+  "pickupMedkit": {
+    "gain": 0.45,
+    "minGap": 50,
+    "layers": [
+      {
+        "wave": "triangle",
+        "f0": 523.25,
+        "steps": [1, 1.26, 1.5, 2],
+        "stepDur": 0.06,
+        "dur": 0.36,
+        "hold": 0.2,
+        "gain": 1
+      },
+      {
+        "wave": "sine",
+        "f0": 1046.5,
+        "steps": [1, 1.26, 1.5, 2],
+        "stepDur": 0.06,
+        "dur": 0.4,
+        "hold": 0.2,
+        "gain": 0.35
+      }
+    ]
+  },
+  "crateOpen": {
+    "gain": 0.4,
+    "jitter": 0.05,
+    "minGap": 80,
+    "layers": [
+      {
+        "wave": "noise",
+        "crush": 8,
+        "dur": 0.09,
+        "gain": 1,
+        "filter": "lp",
+        "c0": 1400,
+        "c1": 300
+      },
+      {
+        "wave": "saw",
+        "f0": 110,
+        "f1": 290,
+        "delay": 0.03,
+        "dur": 0.13,
+        "attack": 0.03,
+        "gain": 0.35,
+        "bits": 3,
+        "lfoRate": 40,
+        "lfoDepth": 0.08
+      },
+      {
+        "wave": "square",
+        "f0": 392,
+        "steps": [1, 1.335, 2],
+        "stepDur": 0.045,
+        "delay": 0.15,
+        "dur": 0.2,
+        "hold": 0.09,
+        "gain": 0.4
+      }
+    ]
+  },
+  "dealAccept": {
+    "gain": 0.4,
+    "minGap": 200,
+    "layers": [
+      {
+        "wave": "saw",
+        "f0": 220,
+        "steps": [1, 1.189, 1.498, 2.378],
+        "stepDur": 0.075,
+        "dur": 0.5,
+        "hold": 0.26,
+        "gain": 0.5,
+        "bits": 4,
+        "filter": "lp",
+        "c0": 2600,
+        "c1": 900
+      },
+      {
+        "wave": "square",
+        "f0": 55,
+        "f1": 52,
+        "dur": 0.55,
+        "hold": 0.25,
+        "gain": 0.5
+      },
+      {
+        "wave": "noise",
+        "crush": 1,
+        "delay": 0.225,
+        "dur": 0.3,
+        "gain": 0.18,
+        "filter": "hp",
+        "c0": 6000,
+        "c1": 6000
+      }
+    ]
+  },
+  "waveStart": {
+    "gain": 0.35,
+    "minGap": 300,
+    "layers": [
+      {
+        "wave": "saw",
+        "f0": 196,
+        "f1": 392,
+        "dur": 0.6,
+        "attack": 0.06,
+        "hold": 0.38,
+        "gain": 0.5,
+        "bits": 4,
+        "filter": "lp",
+        "c0": 1200,
+        "c1": 3200
+      },
+      {
+        "wave": "square",
+        "f0": 98,
+        "f1": 196,
+        "dur": 0.6,
+        "attack": 0.06,
+        "hold": 0.38,
+        "gain": 0.35
+      },
+      {
+        "wave": "noise",
+        "crush": 6,
+        "dur": 0.12,
+        "gain": 0.4,
+        "filter": "lp",
+        "c0": 2000,
+        "c1": 400
+      }
+    ]
+  },
+  "exitOpen": {
+    "gain": 0.32,
+    "minGap": 300,
+    "layers": [
+      {
+        "wave": "square",
+        "f0": 880,
+        "steps": [1, 0.75, 1, 0.75],
+        "stepDur": 0.15,
+        "dur": 0.62,
+        "hold": 0.55,
+        "gain": 0.55,
+        "bits": 4
+      },
+      {
+        "wave": "saw",
+        "f0": 440,
+        "steps": [1, 0.75, 1, 0.75],
+        "stepDur": 0.15,
+        "dur": 0.62,
+        "hold": 0.55,
+        "gain": 0.3
+      }
+    ]
+  },
+  "exitTick": {
+    "gain": 0.28,
+    "minGap": 40,
+    "layers": [
+      {
+        "wave": "square",
+        "f0": 1000,
+        "f1": 1000,
+        "dur": 0.05,
+        "hold": 0.02,
+        "gain": 0.7
+      },
+      {
+        "wave": "noise",
+        "crush": 2,
+        "dur": 0.012,
+        "gain": 0.5,
+        "filter": "hp",
+        "c0": 4000,
+        "c1": 4000
+      }
+    ]
+  },
+  "bankScore": {
+    "gain": 0.32,
+    "minGap": 150,
+    "layers": [
+      {
+        "wave": "square",
+        "f0": 783.99,
+        "steps": [1, 1.26, 1.498, 2, 2.52, 3],
+        "stepDur": 0.045,
+        "dur": 0.42,
+        "hold": 0.26,
+        "gain": 0.6
+      },
+      {
+        "wave": "triangle",
+        "f0": 3135.96,
+        "f1": 3135.96,
+        "delay": 0.225,
+        "dur": 0.4,
+        "gain": 0.45
+      },
+      {
+        "wave": "noise",
+        "crush": 1,
+        "delay": 0.225,
+        "dur": 0.22,
+        "gain": 0.25,
+        "filter": "hp",
+        "c0": 7000,
+        "c1": 7000
+      }
+    ]
+  },
+  "uiClick": {
+    "gain": 0.35,
+    "minGap": 30,
+    "layers": [
+      {
+        "wave": "square",
+        "f0": 720,
+        "f1": 960,
+        "dur": 0.035,
+        "gain": 0.7
+      }
+    ]
+  },
+  "pump": {
+    "gain": 0.35,
+    "minGap": 150,
+    "layers": [
+      {
+        "wave": "noise",
+        "crush": 3,
+        "delay": 0.2,
+        "dur": 0.045,
+        "gain": 0.9,
+        "filter": "bp",
+        "c0": 1800,
+        "c1": 900,
+        "q": 3
+      },
+      {
+        "wave": "square",
+        "f0": 190,
+        "f1": 120,
+        "delay": 0.2,
+        "dur": 0.04,
+        "gain": 0.5,
+        "bits": 4
+      },
+      {
+        "wave": "noise",
+        "crush": 2,
+        "delay": 0.34,
+        "dur": 0.04,
+        "gain": 1.0,
+        "filter": "bp",
+        "c0": 1100,
+        "c1": 2600,
+        "q": 3
+      },
+      {
+        "wave": "square",
+        "f0": 140,
+        "f1": 230,
+        "delay": 0.34,
+        "dur": 0.035,
+        "gain": 0.55,
+        "bits": 4
+      }
+    ]
+  },
+  "crateHit": {
+    "gain": 0.6,
+    "jitter": 0.08,
+    "minGap": 40,
+    "layers": [
+      {
+        "wave": "noise",
+        "crush": 6,
+        "dur": 0.06,
+        "gain": 1,
+        "filter": "lp",
+        "c0": 1800,
+        "c1": 400
+      },
+      {
+        "wave": "square",
+        "f0": 210,
+        "f1": 120,
+        "dur": 0.08,
+        "gain": 0.45,
+        "bits": 3
+      }
+    ]
+  },
+  "grenadeTick": {
+    "gain": 0.5,
+    "minGap": 40,
+    "layers": [
+      {
+        "wave": "square",
+        "f0": 1560,
+        "f1": 1560,
+        "dur": 0.045,
+        "hold": 0.02,
+        "gain": 0.7,
+        "bits": 4
+      },
+      {
+        "wave": "square",
+        "f0": 780,
+        "f1": 780,
+        "dur": 0.03,
+        "gain": 0.3
+      }
+    ]
+  },
+  "explosion": {
+    "gain": 0.65,
+    "jitter": 0.05,
+    "minGap": 60,
+    "layers": [
+      {
+        "wave": "noise",
+        "crush": 10,
+        "dur": 0.55,
+        "hold": 0.05,
+        "gain": 1,
+        "filter": "lp",
+        "c0": 3200,
+        "c1": 180
+      },
+      {
+        "wave": "sine",
+        "f0": 130,
+        "f1": 32,
+        "dur": 0.5,
+        "hold": 0.04,
+        "gain": 1
+      },
+      {
+        "wave": "square",
+        "f0": 70,
+        "f1": 38,
+        "dur": 0.3,
+        "gain": 0.4,
+        "bits": 3
+      },
+      {
+        "wave": "noise",
+        "crush": 2,
+        "dur": 0.08,
+        "gain": 0.7,
+        "filter": "hp",
+        "c0": 2500,
+        "c1": 2500
+      }
+    ]
+  },
+  "bossRoar": {
+    "gain": 0.4,
+    "jitter": 0.06,
+    "minGap": 200,
+    "layers": [
+      { "wave": "saw", "f0": 96, "f1": 44, "dur": 0.85, "attack": 0.05, "hold": 0.35, "gain": 0.8, "bits": 3, "filter": "lp", "c0": 1400, "c1": 260, "lfoRate": 19, "lfoDepth": 0.14 },
+      { "wave": "square", "f0": 48, "f1": 30, "dur": 0.85, "attack": 0.05, "hold": 0.35, "gain": 0.45 },
+      { "wave": "noise", "crush": 9, "dur": 0.7, "attack": 0.08, "gain": 0.5, "filter": "bp", "c0": 700, "c1": 240, "q": 2 }
+    ]
+  },
+  "bossTelegraph": {
+    "gain": 0.3,
+    "minGap": 120,
+    "layers": [
+      { "wave": "square", "f0": 392, "steps": [1, 1.189, 1, 1.189, 1.498], "stepDur": 0.09, "dur": 0.5, "hold": 0.4, "gain": 0.5, "bits": 4 },
+      { "wave": "saw", "f0": 98, "f1": 147, "dur": 0.5, "attack": 0.1, "hold": 0.3, "gain": 0.4, "filter": "lp", "c0": 600, "c1": 1800 }
+    ]
+  },
+  "bossWave": {
+    "gain": 0.4,
+    "jitter": 0.05,
+    "minGap": 80,
+    "layers": [
+      { "wave": "sine", "f0": 110, "f1": 28, "dur": 0.5, "hold": 0.03, "gain": 1 },
+      { "wave": "noise", "crush": 8, "dur": 0.4, "gain": 0.8, "filter": "lp", "c0": 2400, "c1": 160 },
+      { "wave": "triangle", "f0": 523, "f1": 492, "dur": 0.45, "gain": 0.2 }
+    ]
+  },
+  "bossClang": {
+    "gain": 0.3,
+    "jitter": 0.08,
+    "minGap": 60,
+    "layers": [
+      { "wave": "square", "f0": 1480, "f1": 1380, "dur": 0.09, "gain": 0.35, "bits": 4 },
+      { "wave": "triangle", "f0": 2640, "f1": 2500, "dur": 0.06, "gain": 0.25 },
+      { "wave": "noise", "crush": 2, "dur": 0.03, "gain": 0.4, "filter": "hp", "c0": 3000, "c1": 3000 }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {"t": 0.05, "eval": "window.__GAME__.autoAim = true"},
+  {"t": 0.1, "keydown": "Space"},
+  {"t": 0.1, "key": "KeyD", "hold": 1.2},
+  {"t": 1.0, "eval": "window.__GAME__.spawn('shambler', 6); window.__GAME__.spawn('runner', 3)"},
+  {"t": 2.4, "key": "Digit2"},
+  {"t": 2.5, "eval": "window.__GAME__.spawn('fatty', 1); window.__GAME__.spawn('shambler', 4)"},
+  {"t": 4.2, "eval": "window.dispatchEvent(new WheelEvent('wheel', { deltaY: 100 }))"},
+  {"t": 4.3, "eval": "window.__GAME__.spawn('shambler', 8)"},
+  {"t": 5.0, "key": "KeyW", "hold": 0.6},
+  {"t": 6.0, "key": "KeyS", "hold": 0.6}
+]

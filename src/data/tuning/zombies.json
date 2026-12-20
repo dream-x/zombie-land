@@ -1,0 +1,48 @@
+{
+  "common": {
+    "attackReach": 3,
+    "hitSlack": 4,
+    "windup": 0.25,
+    "recover": 0.7,
+    "spitRecover": 0.4,
+    "knockbackDecay": 0.15,
+    "separation": 0.5
+  },
+  "shambler": { "hp": 40, "speed": 34, "damage": 10, "radius": 5, "score": 10, "knockbackMul": 1 },
+  "runner": { "hp": 20, "speed": 78, "damage": 8, "radius": 4, "score": 15, "knockbackMul": 1, "zigzag": 0.5, "zigzagHz": 0.9 },
+  "fatty": {
+    "hp": 160,
+    "speed": 22,
+    "damage": 25,
+    "radius": 9,
+    "score": 40,
+    "knockbackMul": 0.25,
+    "burst": {
+      "radius": 44,
+      "damage": 30,
+      "knockback": 160,
+      "playerRadius": 12,
+      "playerDamage": 6,
+      "puddleR": 30,
+      "puddleLife": 12,
+      "puddleMul": 0.55,
+      "puddleGrow": 0.4
+    }
+  },
+  "spitter": {
+    "hp": 30,
+    "speed": 28,
+    "damage": 0,
+    "radius": 5,
+    "score": 25,
+    "knockbackMul": 1,
+    "keepNear": 70,
+    "keepFar": 110,
+    "spitRange": 170,
+    "spitInterval": 2.2,
+    "spitSpeed": 120,
+    "spitDamage": 12,
+    "spitLife": 2,
+    "spitRadius": 2
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "musicVolume": 0.18,
+  "bannerSeconds": 1.2,
+  "waveBannerSeconds": 0.9,
+  "glitchMs": 160,
+  "glitchShiftPx": 3,
+  "floorTextSize": 7,
+  "scoresShown": 5,
+  "exitGlow": {
+    "scale": 2.4,
+    "alpha": 0.8,
+    "pulseHz": 2
+  },
+  "exitArrow": {
+    "radius": 44,
+    "hideWithin": 90
+  },
+  "deadPlateDelay": 0.7,
+  "dealStampSeconds": 0.9}

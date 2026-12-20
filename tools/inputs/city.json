@@ -1,0 +1,10 @@
+[
+  {"t": 0.05, "eval": "window.__GAME__.autoAim = true"},
+  {"t": 0.4, "key": "Enter"},
+  {"t": 0.6, "keydown": "Space"},
+  {"t": 0.7, "key": "Digit2"},
+  {"t": 0.9, "key": "KeyD", "hold": 0.8},
+  {"t": 1.9, "key": "KeyS", "hold": 0.6},
+  {"t": 2.7, "key": "KeyA", "hold": 0.8},
+  {"t": 3.6, "key": "KeyW", "hold": 0.6}
+]

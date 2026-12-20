@@ -1,0 +1,16 @@
+[
+  {"t": 0.05, "eval": "window.__GAME__.autoAim = true"},
+  {"t": 0.3, "key": "Enter"},
+  {"t": 0.6, "eval": "window.__GAME__.district(0)"},
+  {"t": 0.8, "key": "KeyD", "hold": 1.0},
+  {"t": 2.1, "eval": "window.__GAME__.district(1)"},
+  {"t": 2.3, "key": "KeyS", "hold": 1.0},
+  {"t": 3.6, "eval": "window.__GAME__.district(2)"},
+  {"t": 3.8, "key": "KeyA", "hold": 1.0},
+  {"t": 5.1, "eval": "window.__GAME__.district(3)"},
+  {"t": 5.3, "key": "KeyW", "hold": 1.0},
+  {"t": 6.6, "eval": "window.__GAME__.district(4)"},
+  {"t": 6.8, "key": "KeyD", "hold": 1.0},
+  {"t": 8.1, "eval": "window.__GAME__.district(5)"},
+  {"t": 8.3, "key": "KeyS", "hold": 1.0}
+]

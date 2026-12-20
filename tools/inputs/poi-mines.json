@@ -1,0 +1,4 @@
+[
+  {"t": 0.5, "eval": "(()=>{const G=window.__GAME__,s=G.city(),w=s.world,p=s.plan.pois.find(q=>q.kind==='mines'),st=s.pois.list[p.id];G.bot(p.x,p.y)})()"},
+  {"t": 4.5, "eval": "(()=>{const G=window.__GAME__,s=G.city(),w=s.world,p=s.plan.pois.find(q=>q.kind==='mines'),st=s.pois.list[p.id];G.bot(p.approach.x,p.approach.y)})()"}
+]

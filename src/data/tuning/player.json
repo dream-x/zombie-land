@@ -1,0 +1,10 @@
+{
+  "radius": 5,
+  "speed": 95,
+  "hp": 100,
+  "invuln": 0.5,
+  "startWeapon": "crowbar",
+  "emptyClickInterval": 0.3,
+  "pushShare": 0.5,
+  "leechPerSecond": 3
+}

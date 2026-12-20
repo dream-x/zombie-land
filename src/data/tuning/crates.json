@@ -1,0 +1,13 @@
+{
+  "hp": 90,
+  "radius": 8,
+  "weights": { "medkit": 25, "shells": 20, "uziAmmo": 20, "grenade": 15, "clown": 12, "jackpot": 8 },
+  "fuse": 1.2,
+  "tickInterval": 0.3,
+  "blastRadius": 40,
+  "blastDamage": 60,
+  "blastPlayerMul": 0.5,
+  "blastKnockback": 320,
+  "clownCount": 3,
+  "jackpotScore": 100
+}

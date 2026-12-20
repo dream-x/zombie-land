@@ -1,0 +1,4 @@
+[
+  {"t": 1.2, "key": "Enter"},
+  {"t": 1.3, "eval": "window.__GAME__.bot(window.__GAME__.goal().x, window.__GAME__.goal().y)"}
+]

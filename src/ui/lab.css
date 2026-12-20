@@ -1,0 +1,100 @@
+/* Лаборатория: плакатная панель чисел. Живёт во вкладке паузы, в правой колонке меню и поверх игры по F2.
+   Строка числа: подпись · ползунок с красной меткой исходного · значение · исходное (кнопка сброса). */
+.lab { display: flex; flex-direction: column; gap: calc(var(--u) * 0.35); height: 100%; min-height: 0; text-transform: none; letter-spacing: 0.01em; }
+.lab button { cursor: pointer; }
+.lab button:focus-visible, .lab input:focus-visible, .lab textarea:focus-visible, .lab-badge button:focus-visible {
+  outline: calc(var(--u) * 0.25) solid var(--red); outline-offset: calc(var(--u) * 0.05); position: relative; z-index: 1; }
+
+/* шапка: красный штамп «Лаборатория», слоган, справа — сколько изменено и что с рекордами */
+.lab-top { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 0.8); }
+.lab-title { display: flex; align-items: center; gap: calc(var(--u) * 0.6); min-width: 0; }
+.lab-title b { flex-shrink: 0; font: 1.35em/1.15 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.06em; background: var(--red); color: var(--paper); padding: 0 0.45em; transform: rotate(-1.5deg); box-shadow: calc(var(--u) * 0.2) calc(var(--u) * 0.2) 0 var(--ink); }
+.lab-title span { font-size: 0.82em; line-height: 1.2; }
+.lab-status { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; font-size: 0.75em; line-height: 1.25; text-align: right; }
+.lab-status.on b { font-family: 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; background: var(--yellow); border: calc(var(--u) * 0.15) solid var(--ink); padding: 0 0.4em; }
+.lab-status.on span { color: var(--red); font-weight: 700; }
+
+/* рецепты одной кнопкой: включённый — жёлтый, чуть повёрнут, с красной тенью */
+.lab-presets { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 0.35); }
+.lab-cap { font: 0.75em 'Russo One', sans-serif; color: var(--red); text-transform: uppercase; letter-spacing: 0.08em; margin-right: 0.2em; }
+.lab-preset { font: 0.8em/1.2 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); background: #e6d6ad; border: calc(var(--u) * 0.15) solid var(--ink); padding: 0.3em 0.6em; box-shadow: calc(var(--u) * 0.15) calc(var(--u) * 0.15) 0 var(--ink); transition: transform 0.08s; }
+.lab-preset:hover { background: #fff4d6; transform: translateY(-1px); }
+.lab-preset.on { background: var(--yellow); transform: rotate(-1.5deg); box-shadow: calc(var(--u) * 0.2) calc(var(--u) * 0.2) 0 var(--red); }
+
+/* поиск и кнопки рецепта */
+.lab-tools { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 0.35); }
+.lab-search { flex: 1 1 12em; min-width: 0; font: inherit; font-size: 0.85em; text-transform: none; color: var(--ink); background: #fff8e6; border: calc(var(--u) * 0.15) solid var(--ink); padding: 0.2em 0.5em; outline: none; }
+.lab-tools button, .lab-paste button { font: 0.72em/1.2 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.03em; color: var(--paper); background: var(--ink); border: calc(var(--u) * 0.15) solid var(--ink); padding: 0.35em 0.6em; white-space: nowrap; }
+.lab-tools button:hover, .lab-paste button:hover { filter: brightness(1.25); }
+.lab-tools button.on { background: var(--yellow); color: var(--ink); }
+.lab-tools .lab-reset-all { background: var(--red); border-color: var(--ink); }
+.lab-tools .lab-reset-all.restore { background: var(--yellow); color: var(--ink); }
+.lab-tools button:disabled { opacity: 0.35; cursor: default; filter: none; }
+.lab-paste { display: grid; grid-template-columns: 1fr auto; gap: calc(var(--u) * 0.35); }
+.lab-paste[hidden] { display: none; }
+.lab-paste textarea { box-sizing: border-box; width: 100%; height: 3.6em; resize: none; font: 0.75em/1.3 ui-monospace, Menlo, monospace; color: var(--ink); background: #fff8e6; border: calc(var(--u) * 0.15) solid var(--ink); padding: 0.3em 0.4em; outline: none; }
+.lab-paste div { display: flex; flex-direction: column; gap: calc(var(--u) * 0.25); }
+.lab-msg { min-height: 1.15em; font-size: 0.75em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lab-msg.bad { color: var(--red); font-weight: 700; }
+
+/* группы: заголовок-кнопка тушью, раскрытая — бумага с цифрами в две колонки */
+.lab-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; border-top: calc(var(--u) * 0.18) solid var(--ink); padding-right: calc(var(--u) * 0.3); scrollbar-color: var(--ink) #e6d6ad; }
+.lab-gh { display: flex; align-items: baseline; gap: 0.5em; width: 100%; font: inherit; font-size: 0.9em; text-align: left; color: var(--ink); background: transparent; border: 0; border-bottom: 1px dashed var(--ink); padding: 0.25em 0.3em; }
+.lab-gh::before { content: '▸'; font-size: 0.8em; width: 0.8em; }
+.lab-gh:hover { background: #e6d6ad; }
+.lab-group.open > .lab-gh { background: var(--ink); color: var(--paper); border-bottom-color: var(--ink); }
+.lab-group.open > .lab-gh::before { content: '▾'; }
+.lab-gh b { font: 1em 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+.lab-mode { font-style: normal; font-size: 0.72em; text-transform: uppercase; letter-spacing: 0.05em; border: 1px solid currentColor; padding: 0 0.35em; opacity: 0.75; }
+.lab-n { margin-left: auto; font-size: 0.75em; opacity: 0.6; }
+.lab-gh em { font: 0.75em/1.3 'Russo One', sans-serif; font-style: normal; color: var(--paper); background: var(--red); padding: 0 0.45em; }
+.lab-gh em:empty { display: none; }
+.lab-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--u) * 27), 1fr)); column-gap: calc(var(--u) * 1.2); }
+.lab-group.open > .lab-rows { padding: calc(var(--u) * 0.15) 0 calc(var(--u) * 0.5); }
+.lab-sub { grid-column: 1 / -1; font: 0.7em 'Russo One', sans-serif; color: var(--red); text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px dotted var(--ink); margin-top: calc(var(--u) * 0.35); }
+.lab-empty { padding: calc(var(--u) * 1) 0; text-align: center; font-size: 0.85em; }
+
+.lab-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 3.3em 3.6em; align-items: center; gap: 0.45em; font-size: 0.8em; line-height: 1.2; padding: 0.05em 0.25em; }
+.lab-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lab-row output { font: 0.95em 'Russo One', sans-serif; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.lab-def { font: 0.85em/1.2 'Russo One', sans-serif; color: #7a6a4b; background: transparent; border: 1px dashed #7a6a4b; padding: 0 0.25em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lab-def:disabled { cursor: default; }
+.lab-row.on { background: rgba(255, 210, 31, 0.55); }
+.lab-row.on .lab-name { color: var(--red); font-weight: 700; }
+.lab-row.on .lab-def { color: var(--yellow); background: var(--ink); border: 1px solid var(--ink); }
+.lab-row.on .lab-def:hover { background: var(--red); color: var(--paper); }
+
+/* ползунок: тонкая полоса тушью, красная метка исходного числа (--def), прямоугольный бегунок */
+.lab input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 1.15em; margin: 0; cursor: pointer; background:
+  linear-gradient(to right, transparent calc(var(--def) - 1px), var(--red) calc(var(--def) - 1px) calc(var(--def) + 1px), transparent calc(var(--def) + 1px)); }
+.lab input[type='range']::-webkit-slider-runnable-track { height: 100%; background: linear-gradient(transparent 42%, #9c8a63 42% 58%, transparent 58%); }
+.lab input[type='range']::-moz-range-track { height: 100%; background: linear-gradient(transparent 42%, #9c8a63 42% 58%, transparent 58%); }
+.lab input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 0.6em; height: 100%; background: var(--ink); border: 0; border-radius: 0; }
+.lab input[type='range']::-moz-range-thumb { width: 0.6em; height: 100%; background: var(--ink); border: 0; border-radius: 0; }
+.lab-row.on input[type='range']::-webkit-slider-thumb { background: var(--red); }
+.lab-row.on input[type='range']::-moz-range-thumb { background: var(--red); }
+
+/* F2: та же лаборатория справа поверх идущей игры */
+.lab-float { right: calc(var(--u) * 1.2); top: calc(var(--u) * 9.5); bottom: calc(var(--u) * 1.2); width: min(40vw, calc(var(--u) * 36)); display: flex; flex-direction: column; padding-top: 0; font-size: 1.05em; opacity: 0.97; text-transform: none; }
+.lab-float[hidden] { display: none; }
+.lab-float-head { margin: 0 calc(var(--u) * -0.8) calc(var(--u) * 0.4); padding: calc(var(--u) * 0.2) calc(var(--u) * 0.8); background: var(--ink); color: var(--paper); font: 0.72em 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.06em; }
+.lab-float .lab { flex: 1; }
+/* штамп «Лаборатория» не повторяем там, где это уже сказано вкладкой или шапкой */
+.pause-lab .lab-title b, .lab-float .lab-title b, .lab-float .lab-title span { display: none; }
+/* узкая колонка меню: штамп и счётчик в строку, слоган — под ними */
+.menu-lab .lab-top { flex-wrap: wrap; row-gap: calc(var(--u) * 0.2); }
+.menu-lab .lab-title { display: contents; }
+.menu-lab .lab-title span { order: 3; flex: 1 1 100%; }
+
+/* плашка «Лаборатория включена»: в углу во время забега и в меню над «Играть» */
+.lab-badge { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25em 0.6em; text-transform: none; }
+.lab-badge[hidden] { display: none; }
+.lab-badge b { font-family: 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; }
+.lab-badge span { color: var(--red); font-weight: 700; }
+.lab-badge button { font: 0.85em/1.2 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; color: var(--paper); background: var(--ink); border: 0; padding: 0.25em 0.7em; cursor: pointer; }
+.lab-badge button:hover { background: var(--red); }
+.lab-badge-hud { right: calc(var(--u) * 1.2); bottom: calc(var(--u) * 1.2); max-width: calc(var(--u) * 30); background: var(--yellow); font-size: 0.85em; transform: rotate(-1deg); }
+.lab-badge-hud.tainted { background: var(--paper); opacity: 0.85; }
+.lab-badge-hud.tainted span { color: var(--ink); font-weight: 400; }
+.lab-badge-menu { margin: calc(var(--u) * 0.5) 0 calc(var(--u) * 0.7); padding: 0.25em 0.6em; background: var(--yellow); border: calc(var(--u) * 0.18) solid var(--ink); box-shadow: calc(var(--u) * 0.2) calc(var(--u) * 0.2) 0 var(--red); transform: rotate(-0.5deg); font-size: 0.85em; }
+.lab-badge-menu button { margin-left: auto; }

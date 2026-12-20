@@ -1,0 +1,5 @@
+[
+  {"t": 0.1, "eval": "localStorage.setItem('zombie-land.cityScores', JSON.stringify({ version: 1, scores: [{ name: 'Макс', score: 12840, cities: 3, city: 'Большой Слизоград', date: 'd' }, { name: '', score: 2310, cities: 1, city: 'Новая Хриповка', date: 'd' }] }))"},
+  {"t": 1.2, "key": "Tab"},
+  {"t": 3.4, "key": "Enter"}
+]

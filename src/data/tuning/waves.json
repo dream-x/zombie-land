@@ -1,0 +1,23 @@
+{
+  "wavesPerLevel": 3,
+  "startDelay": 1.5,
+  "breather": 3,
+  "budget": { "base": 8, "perLevel": 4, "perWave": 3 },
+  "cost": { "shambler": 1, "runner": 1, "fatty": 4, "spitter": 2 },
+  "spawn": {
+    "batchMin": 2,
+    "batchMax": 4,
+    "interval": 0.6,
+    "minDist": 120,
+    "preferMin": 160,
+    "preferMax": 260,
+    "jitter": 3
+  },
+  "scaling": { "hpPerLevel": 0.08, "speedPerLevel": 0.03, "speedCap": 1.4 },
+  "composition": {
+    "driftAfterLevel": 4,
+    "runner": { "introShare": 0.25, "fromLevel": 2, "share": 0.35, "driftPerLevel": 0.03, "maxShare": 0.5 },
+    "spitter": { "fromLevel": 4, "share": 0.15, "driftPerLevel": 0.02, "maxShare": 0.3 },
+    "fatty": { "fromLevel": 3, "levelsPerExtra": 2, "earlierWaveFromLevel": 5, "maxBudgetShare": 0.4 }
+  }
+}

@@ -1,0 +1,47 @@
+/* Режим «Города»: плакат брифинга / итога / акта, строка цели, всплывающие строки, представление босса */
+.city-poster { left: 50%; top: 47%; transform: translate(-50%, -50%) rotate(-1.2deg); width: calc(var(--u) * 36); max-width: 92vw; padding-top: 0; font-size: 1.25em; pointer-events: none !important; opacity: 0.97; }
+.city-poster[hidden], .city-goal[hidden], .city-toast[hidden], .city-intro[hidden], .city-hint[hidden] { display: none; }
+.city-hint { left: 50%; top: 70%; transform: translateX(-50%) rotate(-1deg); max-width: calc(var(--u) * 40); text-align: center; font-family: 'Russo One', sans-serif; font-size: 1.05em; text-transform: none; pointer-events: none !important; }
+.city-poster .end-title { background: var(--red); font-size: 1.45em; line-height: 1.15; overflow-wrap: anywhere; }
+.city-poster.cleared .end-title { background: var(--ink); }
+.city-stamp { display: inline-block; background: var(--yellow); font-family: 'Russo One', sans-serif; font-size: 0.85em; padding: 0 calc(var(--u) * 0.5); margin-bottom: calc(var(--u) * 0.4); }
+.city-poster p { margin: calc(var(--u) * 0.25) 0; text-transform: none; line-height: 1.25; overflow-wrap: anywhere; }
+.city-task { margin-top: calc(var(--u) * 0.5); border-top: calc(var(--u) * 0.12) dotted var(--ink); padding-top: calc(var(--u) * 0.3); text-transform: none; }
+.city-task .hud-label, .city-goal .hud-label, .city-toast .hud-label { display: block; text-transform: uppercase; }
+.city-poster dl { display: grid; grid-template-columns: 1fr auto; row-gap: calc(var(--u) * 0.2); margin: calc(var(--u) * 0.5) 0 0; }
+.city-poster dt { border-bottom: calc(var(--u) * 0.12) dotted var(--ink); }
+.city-poster dd { margin: 0; font-family: 'Russo One', sans-serif; text-align: right; border-bottom: calc(var(--u) * 0.12) dotted var(--ink); padding-left: calc(var(--u) * 2); text-transform: none; }
+.city-poster ol { list-style: none; margin: calc(var(--u) * 0.2) 0 0; padding: 0; font-size: 0.85em; }
+.city-poster li { display: grid; grid-template-columns: 1.6em 1fr auto 7em; column-gap: calc(var(--u) * 0.5); align-items: baseline; padding: 0 calc(var(--u) * 0.3); }
+.city-poster li b, .city-poster li span { font-family: 'Russo One', sans-serif; }
+.city-poster li i { font-style: normal; font-size: 0.8em; text-align: right; }
+.city-poster li em { font-style: normal; text-transform: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.city-poster li.mine { background: var(--yellow); }
+.city-poster > .hud-label { margin-top: calc(var(--u) * 0.5); }
+.city-poster dd.lost { color: var(--red); text-decoration: line-through; }
+/* накладная брифинга: графы бланка — мелкий красный ярлык слева, вписанное от руки справа */
+.city-poster dl.city-waybill { grid-template-columns: auto 1fr; column-gap: calc(var(--u) * 0.8); row-gap: 0; margin: 0 0 calc(var(--u) * 0.4); border: calc(var(--u) * 0.15) dashed var(--ink); padding: calc(var(--u) * 0.2) calc(var(--u) * 0.5); background: #ebdcb6; }
+.city-waybill dt { border: 0; font-family: 'Russo One', sans-serif; font-size: 0.68em; color: var(--red); letter-spacing: 0.08em; align-self: baseline; }
+.city-poster .city-waybill dd { border: 0; padding: 0; text-align: left; font-family: 'PT Sans Narrow', 'Arial Narrow', sans-serif; font-weight: 700; overflow-wrap: anywhere; line-height: 1.2; }
+
+.city-goal { left: 50%; top: calc(var(--u) * 1.2); transform: translateX(-50%); max-width: calc(var(--u) * 34); text-align: center; text-transform: none; pointer-events: none !important; }
+
+.city-toast { left: 50%; top: 24%; transform: translate(-50%, -50%) rotate(-2deg); max-width: calc(var(--u) * 40); text-align: center; font-family: 'Russo One', sans-serif; font-size: 1.5em; line-height: 1.15; background: var(--yellow); pointer-events: none !important; overflow-wrap: anywhere; }
+.city-toast.note { background: var(--paper); font-size: 1.3em; }
+.city-toast.warn { background: var(--red); color: var(--paper); }
+.city-toast.warn .hud-label { color: var(--paper); }
+.city-toast.pop { animation: city-pop 0.16s ease-out; }
+@keyframes city-pop { from { transform: translate(-50%, -50%) rotate(-2deg) scale(1.35); } }
+
+.city-intro { left: 50%; top: 66%; transform: translate(-50%, -50%) rotate(-1.5deg); width: calc(var(--u) * 38); max-width: 92vw; padding-top: 0; text-align: center; pointer-events: none !important; opacity: 0.97; }
+.city-intro.pop { animation: city-intro-pop 0.2s ease-out; }
+@keyframes city-intro-pop { from { transform: translate(-50%, -50%) rotate(-1.5deg) scale(1.3); } }
+.city-boss-name { background: var(--red); color: var(--paper); font: 2em/1.1 'Russo One', sans-serif; letter-spacing: 0.05em; margin: 0 calc(var(--u) * -0.8) calc(var(--u) * 0.4); padding: calc(var(--u) * 0.35) calc(var(--u) * 0.8); overflow-wrap: anywhere; }
+.city-boss-title { font-size: 1.05em; line-height: 1.2; overflow-wrap: anywhere; }
+.city-boss-line { margin-top: calc(var(--u) * 0.4); border-top: calc(var(--u) * 0.2) solid var(--ink); padding-top: calc(var(--u) * 0.3); font-size: 1.2em; text-transform: none; }
+
+.goal-steps { margin-top: calc(var(--u) * 0.35); padding-top: calc(var(--u) * 0.25); border-top: calc(var(--u) * 0.12) dotted var(--ink); font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.9; }
+.goal-steps span { opacity: 0.55; }
+.goal-steps span.done { text-decoration: line-through; }
+.goal-steps span.now { opacity: 1; background: var(--yellow, #ffd21f); padding: 0 0.35em; font-weight: 700; }
+.goal-steps i { font-style: normal; margin: 0 0.35em; opacity: 0.5; }

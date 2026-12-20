@@ -1,0 +1,8 @@
+[
+  {"t": 0.3, "eval": "window.__GAME__.run().score = 500"},
+  {"t": 0.5, "eval": "(()=>{const G=window.__GAME__,s=G.city(),w=s.world,p=s.plan.pois.find(q=>q.kind==='roulette'),st=s.pois.list[p.id];G.botHit(p.x,p.y)})()"},
+  {"t": 2.0, "eval": "window.__GAME__.bot(null)"},
+  {"t": 2.2, "key": "KeyE"},
+  {"t": 4.2, "key": "KeyE"},
+  {"t": 6.2, "key": "KeyE"}
+]

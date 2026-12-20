@@ -1,0 +1,22 @@
+.menu .daily-button {
+  background: var(--ink); color: var(--paper); display: flex; align-items: center;
+  font: inherit; text-align: left; width: 100%; gap: .75em; padding: 0 .55em 0 0;
+  border: .14em solid var(--ink); margin: .7em 0 .4em;
+}
+.menu .daily-button:hover { outline: .2em solid var(--red); }
+.daily-button .daily-date {
+  color: var(--ink); background: var(--yellow); font: 1.15em 'Russo One', sans-serif;
+  align-self: stretch; display: grid; place-items: center; padding: .5em .65em; border-right: 2px dashed;
+}
+.daily-button b, .daily-button small { display: block; }
+.daily-button b { font: 1.05em 'Russo One', sans-serif; text-transform: uppercase; margin-top: .32em; }
+.daily-button small { font-size: .88em; margin-bottom: .35em; }
+.daily-button .daily-best { margin-left: auto; font: .9em 'Russo One', sans-serif; color: var(--yellow); }
+.daily-ticket { background: var(--ink); color: var(--paper); border-left-color: var(--yellow); padding: 1.2em; gap: .9em; }
+.daily-ticket .dispatch-title { color: var(--yellow); }
+.daily-ticket .dispatch-title::before { background: repeating-linear-gradient(120deg,var(--yellow) 0 3px,transparent 3px 6px); }
+.daily-task { border-block: 1px dashed var(--paper); padding: .6em 0; }
+.daily-task b { font: 1.25em 'Russo One', sans-serif; }
+.daily-ticket .daily-task p { margin: .2em 0 0; font-size: 1.12em; }
+.daily-ticket small { font-size: .8em; color: var(--yellow); }
+.race-time { margin: .2em 0; font: 3.2em/1 'Russo One', sans-serif; letter-spacing: -.03em; text-align: center; padding: .2em; background: var(--ink); color: var(--yellow); }

@@ -1,0 +1,103 @@
+{
+  "scale": {
+    "hpBase": 1750,
+    "hpGrowth": 1.12,
+    "damagePerLevel": 0.08,
+    "speedPerLevel": 0.03,
+    "cooldownPerLevel": 0.04,
+    "cooldownMin": 0.55,
+    "scoreBase": 500,
+    "scorePerLevel": 250
+  },
+  "common": {
+    "introTime": 1,
+    "firstAttack": 0.8,
+    "attackInterval": 2.4,
+    "recover": 0.7,
+    "trackDeg": 120,
+    "lockTime": 0.25,
+    "roarTime": 1.1,
+    "phase1": 0.66,
+    "phase2": 0.33,
+    "phaseCooldownMul": 0.8,
+    "phaseDrops": 1
+  },
+  "chassis": {
+    "brute": { "hpMul": 1.3, "speed": 30, "radius": 15, "contactDamage": 18, "turnDeg": 90 },
+    "crawler": {
+      "hpMul": 0.85,
+      "speed": 62,
+      "radius": 12,
+      "contactDamage": 12,
+      "turnDeg": 400,
+      "orbitRadius": 72,
+      "orbitFlip": 3.5
+    },
+    "truck": {
+      "hpMul": 1.1,
+      "speed": 115,
+      "radius": 14,
+      "contactDamage": 20,
+      "turnDeg": 80,
+      "accel": 90,
+      "wallBounce": 0.3
+    },
+    "cyborg": {
+      "hpMul": 0.9,
+      "speed": 40,
+      "radius": 12,
+      "contactDamage": 10,
+      "turnDeg": 260,
+      "keepNear": 80,
+      "keepFar": 120
+    }
+  },
+  "weapons": {
+    "charge": { "telegraph": 0.8, "speed": 270, "range": 200, "damage": 24, "knockback": 260, "stun": 1.5 },
+    "barrage": {
+      "telegraph": 0.6,
+      "count": 5,
+      "countPerLevel": 0.5,
+      "spreadDeg": 56,
+      "volleys": 2,
+      "volleyGap": 0.35,
+      "speed": 125,
+      "damage": 10,
+      "life": 2.2,
+      "radius": 3
+    },
+    "shockwave": { "telegraph": 0.9, "safeGap": 24, "outer": 100, "damage": 22, "knockback": 220, "ringTime": 0.25 },
+    "summon": {
+      "telegraph": 0.8,
+      "count": 3,
+      "countPerLevel": 0.6,
+      "ring": 40,
+      "maxAlive": 14,
+      "runnerShare": 0.35
+    },
+    "flame": { "telegraph": 0.7, "duration": 2.2, "range": 92, "halfDeg": 24, "turnDeg": 55, "damage": 9 },
+    "mines": {
+      "telegraph": 0.6,
+      "count": 4,
+      "countPerLevel": 0.4,
+      "scatter": 52,
+      "fuse": 1.4,
+      "radius": 22,
+      "damage": 18
+    },
+    "rifle": { "telegraph": 0.5, "shots": 3, "gap": 0.14, "speed": 230, "damage": 8, "life": 1.4, "radius": 2 }
+  },
+  "mods": {
+    "armorMul": 0.3,
+    "armorArcDeg": 150,
+    "enrageAt": 0.4,
+    "enrageSpeed": 1.35,
+    "enrageCooldown": 0.65,
+    "splitMin": 2,
+    "splitMax": 3,
+    "splitHp": 0.18,
+    "splitScale": 0.62,
+    "regenDelay": 4,
+    "regenPerSec": 0.02
+  }
+}

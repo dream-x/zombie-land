@@ -1,0 +1,5 @@
+[
+  {"t": 0.3, "key": "Digit3"},
+  {"t": 0.8, "eval": "(()=>{const G=window.__GAME__,s=G.city(),w=s.world,p=s.plan.pois.find(q=>q.kind==='barrels'),st=s.pois.list[p.id];G.bot(w.player.x,w.player.y,p.x,p.y)})()"},
+  {"t": 2.2, "eval": "window.__GAME__.bot(null)"}
+]

@@ -1,0 +1,48 @@
+{
+  "crowbar": {
+    "damage": 34,
+    "cooldown": 0.38,
+    "knockback": 230,
+    "noise": 0,
+    "arcDeg": 110,
+    "range": 26,
+    "parryPad": 6,
+    "swingTime": 0.14,
+    "hitAt": 0.35,
+    "stamina": 15,
+    "staminaRegen": 5,
+    "staminaDelay": 0.7,
+    "tiredCooldown": 2,
+    "tiredDamage": 0.6
+  },
+  "shotgun": {
+    "damage": 18,
+    "cooldown": 0.55,
+    "knockback": 120,
+    "noise": 1.0,
+    "pellets": 6,
+    "spreadDeg": 28,
+    "bulletSpeed": 420,
+    "bulletRadius": 1,
+    "range": 110,
+    "muzzle": 2,
+    "ammoPerShot": 1,
+    "startAmmo": 6,
+    "maxAmmo": 24
+  },
+  "uzi": {
+    "damage": 9,
+    "cooldown": 0.07,
+    "knockback": 30,
+    "noise": 0.5,
+    "pellets": 1,
+    "spreadDeg": 9,
+    "bulletSpeed": 480,
+    "bulletRadius": 1,
+    "range": 190,
+    "muzzle": 2,
+    "ammoPerShot": 1,
+    "startAmmo": 40,
+    "maxAmmo": 160
+  }
+}

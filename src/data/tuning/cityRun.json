@@ -1,0 +1,55 @@
+{
+  "keyRadius": 12,
+  "doorLockedDist": 34,
+  "doorLockedCooldown": 4,
+  "hallEntryDepth": 20,
+  "healOnClear": 0.35,
+  "ammoOnClear": 0.5,
+  "hallSupplies": 3,
+  "weather": {
+    "mods": {
+      "fog": { "spitRange": 0.55 },
+      "curfew": { "zombieSpeed": 1.18, "crowbarAmmoAdd": 0.12 },
+      "fair": { "scoreMul": 1.15 }
+    },
+    "fair": { "clownsAdd": 2 },
+    "rain": { "every": 2.2, "max": 8, "life": [7, 12], "r": [20, 38], "mul": 0.5, "near": [80, 260], "grow": 0.8 }
+  },
+  "goals": {
+    "carrier": { "kind": "runner", "hpMul": 4, "wake": 260, "alert": 95, "speedMul": 1.05, "walkMul": 0.3, "wanderCells": 6, "wanderSeconds": 3.5, "score": 300 },
+    "switches": { "batches": 2, "score": 60 }
+  },
+  "scene": {
+    "introSeconds": 2,
+    "clearedDelay": 1.6,
+    "toastSeconds": 2.6,
+    "districtSeconds": 1.8,
+    "scoresShown": 5,
+    "floorTextSize": 7,
+    "upgradeStampSeconds": 0.7
+  },
+  "director": {
+    "interval": 1.1,
+    "batchMin": 2,
+    "batchMax": 3,
+    "spawnMin": 270,
+    "spawnMax": 430,
+    "despawnDist": 600,
+    "maxPathCells": 60,
+    "budget": { "base": 8, "perLevel": 3, "perMinute": 1, "minutesCap": 8, "max": 60 },
+    "alarm": { "seconds": 20, "budgetMul": 1.35, "intervalMul": 0.45, "burst": 2 },
+    "flavour": {
+      "share": 0.3,
+      "kinds": { "park": "shambler", "market": "runner", "factory": "fatty", "ruins": "runner", "blocks": "shambler", "yard": "runner" }
+    }
+  },
+  "noise": {
+    "perShot": { "shotgun": 1, "uzi": 0.05 },
+    "decay": 0.25,
+    "threshold": 3.5,
+    "cooldown": 20,
+    "alarm": { "seconds": 6, "budgetMul": 1.1, "burst": 0 },
+    "toastSeconds": 1.8,
+    "soundVolume": 0.6
+  }
+}

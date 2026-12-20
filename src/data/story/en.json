@@ -1,0 +1,1096 @@
+{
+  "city": {
+    "prefixes": [
+      "Rotten",
+      "Black",
+      "Red",
+      "Rust",
+      "Quiet",
+      "Ashen",
+      "Salt",
+      "Mossy",
+      "Steel",
+      "Hollow",
+      "Dead",
+      "Crooked",
+      "Burnt",
+      "Far",
+      "Lower",
+      "Upper",
+      "Old",
+      "Hungry",
+      "Bone",
+      "Sleepy",
+      "Broken",
+      "Grey"
+    ],
+    "places": [
+      {
+        "s": "Fords",
+        "g": "m"
+      },
+      {
+        "s": "Hollow",
+        "g": "m"
+      },
+      {
+        "s": "Reach",
+        "g": "m"
+      },
+      {
+        "s": "Yards",
+        "g": "m"
+      },
+      {
+        "s": "Road",
+        "g": "m"
+      },
+      {
+        "s": "Pass",
+        "g": "m"
+      },
+      {
+        "s": "Hills",
+        "g": "m"
+      },
+      {
+        "s": "Gaol",
+        "g": "m"
+      },
+      {
+        "s": "Gully",
+        "g": "m"
+      },
+      {
+        "s": "Row",
+        "g": "m"
+      },
+      {
+        "s": "Gate",
+        "g": "m"
+      },
+      {
+        "s": "Waste",
+        "g": "m"
+      },
+      {
+        "s": "Marsh",
+        "g": "m"
+      },
+      {
+        "s": "Landing",
+        "g": "m"
+      },
+      {
+        "s": "Bridges",
+        "g": "m"
+      },
+      {
+        "s": "Springs",
+        "g": "m"
+      },
+      {
+        "s": "Barrow",
+        "g": "m"
+      },
+      {
+        "s": "Fen",
+        "g": "m"
+      },
+      {
+        "s": "Crossing",
+        "g": "m"
+      },
+      {
+        "s": "Quay",
+        "g": "m"
+      },
+      {
+        "s": "Ditch",
+        "g": "m"
+      },
+      {
+        "s": "Mire",
+        "g": "m"
+      },
+      {
+        "s": "Wharf",
+        "g": "m"
+      },
+      {
+        "s": "Heath",
+        "g": "m"
+      },
+      {
+        "s": "Mill",
+        "g": "m"
+      }
+    ],
+    "stems": [
+      "Bite",
+      "Gnaw",
+      "Chew",
+      "Rot",
+      "Groan",
+      "Moan",
+      "Mold",
+      "Limp",
+      "Fang",
+      "Grave",
+      "Crypt",
+      "Slime",
+      "Lurch",
+      "Stagger",
+      "Gristle",
+      "Creak",
+      "Wheeze",
+      "Stench",
+      "Reek",
+      "Shuffle",
+      "Morgue"
+    ],
+    "suffixes": [
+      {
+        "s": "ford",
+        "g": "m"
+      },
+      {
+        "s": "ton",
+        "g": "m"
+      },
+      {
+        "s": "ville",
+        "g": "m"
+      },
+      {
+        "s": "burg",
+        "g": "m"
+      },
+      {
+        "s": "field",
+        "g": "m"
+      },
+      {
+        "s": "wick",
+        "g": "m"
+      },
+      {
+        "s": "ham",
+        "g": "m"
+      },
+      {
+        "s": "mouth",
+        "g": "m"
+      },
+      {
+        "s": "stead",
+        "g": "m"
+      },
+      {
+        "s": "dale",
+        "g": "m"
+      },
+      {
+        "s": "bury",
+        "g": "m"
+      },
+      {
+        "s": "by",
+        "g": "m"
+      }
+    ],
+    "postfixes": ["-on-Slime", "-upon-Rot", "-le-Gnaw", "-under-Lid"]
+  },
+  "districts": {
+    "patterns": ["{name} {head}", "{honor} Memorial {head}"],
+    "honors": [
+      "First Bite",
+      "Last Tenant",
+      "Unscheduled Lunch",
+      "Three Crowbars",
+      "Unknown Plumber",
+      "Early Handover",
+      "Quiet Hour",
+      "Eaten Quota",
+      "Eternal Repairs",
+      "Forgotten Janitor",
+      "General Meeting",
+      "Cancelled Cleanup",
+      "Last Train",
+      "Missing Janitor",
+      "Unpaid Wages",
+      "Well-Fed Monday",
+      "Yesterday's Tenant",
+      "Exemplary Order"
+    ],
+    "kinds": {
+      "blocks": {
+        "heads": ["Estate", "Housing Block", "Tenements", "Dormitory"],
+        "names": [
+          "Quiet Hours",
+          "Good Neighbor",
+          "Cozy Corner 2",
+          "Dawn of Appetite",
+          "Well-Fed Neighbor",
+          "Tenant Unity"
+        ]
+      },
+      "market": {
+        "heads": ["Market", "Bazaar", "Arcade", "Flea Market"],
+        "names": ["Fresh Brains", "Second Hands", "Graveyard Harvest", "Bite-Size", "Butcher's Row", "Catch of the Day"]
+      },
+      "factory": {
+        "heads": ["Works", "Plant", "Mill", "Industrial Park"],
+        "names": ["Red Tooth", "Model Worker", "Jaw of Labor", "Slime & Sons", "Chisel", "Gristle Trust"]
+      },
+      "yard": {
+        "heads": ["Depot", "Garages", "Yard", "Lockups"],
+        "names": ["Last Run", "Crowbar", "Spare Part", "Dead Slow", "Auto Repose", "Rusty Road"]
+      },
+      "ruins": {
+        "heads": ["Site", "Ruins", "Pit", "Condemned Block"],
+        "names": ["Bright Future", "On Schedule", "Five-Year Plan", "Housewarming", "Record Pace", "Move In Tomorrow"]
+      },
+      "park": {
+        "heads": ["Park", "Gardens", "Promenade", "Green"],
+        "names": ["Eternal Rest", "Good Health", "Empty Stomach", "Light Snack", "Quiet Hunt", "Appetite"]
+      }
+    }
+  },
+  "words": {
+    "keys": [
+      {
+        "nom": "key",
+        "acc": "the key",
+        "gen": "a key",
+        "tail": "to {placeGen}"
+      },
+      {
+        "nom": "pass",
+        "acc": "the pass",
+        "gen": "a pass",
+        "tail": "to {placeGen}"
+      },
+      {
+        "nom": "valve handle",
+        "acc": "the valve handle",
+        "gen": "a valve handle",
+        "tail": "for {placeGen}"
+      },
+      {
+        "nom": "stamp",
+        "acc": "the stamp",
+        "gen": "a stamp",
+        "tail": "for {placeGen}"
+      },
+      {
+        "nom": "certificate",
+        "acc": "the certificate",
+        "gen": "a certificate",
+        "tail": "for {placeGen}"
+      },
+      {
+        "nom": "work permit",
+        "acc": "the work permit",
+        "gen": "a work permit",
+        "tail": "for {placeGen}"
+      },
+      {
+        "nom": "breaker handle",
+        "acc": "the breaker handle",
+        "gen": "a breaker handle",
+        "tail": "for {placeGen}"
+      },
+      {
+        "nom": "voucher",
+        "acc": "the voucher",
+        "gen": "a voucher",
+        "tail": "for {placeGen}"
+      },
+      {
+        "nom": "seal",
+        "acc": "the seal",
+        "gen": "a seal",
+        "tail": "for {placeGen}"
+      },
+      {
+        "nom": "warrant",
+        "acc": "the warrant",
+        "gen": "a warrant",
+        "tail": "for {placeGen}"
+      },
+      {
+        "nom": "token",
+        "acc": "the token",
+        "gen": "a token",
+        "tail": "for {placeGen}"
+      },
+      {
+        "nom": "spare key",
+        "acc": "the spare key",
+        "gen": "a spare key",
+        "tail": "to {placeGen}"
+      },
+      {
+        "nom": "clearance form",
+        "acc": "the clearance form",
+        "gen": "a clearance form",
+        "tail": "for {placeGen}"
+      },
+      {
+        "nom": "signature",
+        "acc": "the signature",
+        "gen": "a signature",
+        "tail": "for {placeGen}"
+      },
+      {
+        "nom": "door code",
+        "acc": "the door code",
+        "gen": "a door code",
+        "tail": "for {placeGen}"
+      },
+      {
+        "nom": "requisition",
+        "acc": "the requisition",
+        "gen": "a requisition",
+        "tail": "for {placeGen}"
+      }
+    ],
+    "places": [
+      {
+        "nom": "boiler room",
+        "gen": "the boiler room",
+        "to": "into the boiler room",
+        "at": "in the boiler room"
+      },
+      {
+        "nom": "warehouse",
+        "gen": "the warehouse",
+        "to": "into the warehouse",
+        "at": "in the warehouse"
+      },
+      {
+        "nom": "garage",
+        "gen": "the garage",
+        "to": "into the garage",
+        "at": "in the garage"
+      },
+      {
+        "nom": "accounts office",
+        "gen": "the accounts office",
+        "to": "into accounts",
+        "at": "in accounts"
+      },
+      {
+        "nom": "gatehouse",
+        "gen": "the gatehouse",
+        "to": "into the gatehouse",
+        "at": "at the gatehouse"
+      },
+      {
+        "nom": "canteen",
+        "gen": "the canteen",
+        "to": "into the canteen",
+        "at": "in the canteen"
+      },
+      {
+        "nom": "archive",
+        "gen": "the archive",
+        "to": "into the archive",
+        "at": "in the archive"
+      },
+      {
+        "nom": "basement",
+        "gen": "the basement",
+        "to": "into the basement",
+        "at": "in the basement"
+      },
+      {
+        "nom": "assembly hall",
+        "gen": "the assembly hall",
+        "to": "into the assembly hall",
+        "at": "in the assembly hall"
+      },
+      {
+        "nom": "switch room",
+        "gen": "the switch room",
+        "to": "into the switch room",
+        "at": "in the switch room"
+      },
+      {
+        "nom": "laundry",
+        "gen": "the laundry",
+        "to": "into the laundry",
+        "at": "in the laundry"
+      },
+      {
+        "nom": "pump room",
+        "gen": "the pump room",
+        "to": "into the pump room",
+        "at": "in the pump room"
+      },
+      {
+        "nom": "break room",
+        "gen": "the break room",
+        "to": "into the break room",
+        "at": "in the break room"
+      },
+      {
+        "nom": "front office",
+        "gen": "the front office",
+        "to": "into the front office",
+        "at": "in the front office"
+      },
+      {
+        "nom": "storeroom",
+        "gen": "the storeroom",
+        "to": "into the storeroom",
+        "at": "in the storeroom"
+      },
+      {
+        "nom": "front desk",
+        "gen": "the front desk",
+        "to": "past the front desk",
+        "at": "at the front desk"
+      },
+      {
+        "nom": "depot",
+        "gen": "the depot",
+        "to": "into the depot",
+        "at": "at the depot"
+      },
+      {
+        "nom": "sick bay",
+        "gen": "the sick bay",
+        "to": "into the sick bay",
+        "at": "in the sick bay"
+      },
+      {
+        "nom": "HR office",
+        "gen": "the HR office",
+        "to": "into HR",
+        "at": "in HR"
+      },
+      {
+        "nom": "Workshop No. 3",
+        "gen": "Workshop No. 3",
+        "to": "into Workshop No. 3",
+        "at": "in Workshop No. 3"
+      },
+      {
+        "nom": "housing office",
+        "gen": "the housing office",
+        "to": "into the housing office",
+        "at": "at the housing office"
+      },
+      {
+        "nom": "cold store",
+        "gen": "the cold store",
+        "to": "into the cold store",
+        "at": "in the cold store"
+      }
+    ],
+    "officials": [
+      "the caretaker",
+      "the warden",
+      "the supply clerk",
+      "the chairman",
+      "the constable",
+      "the watchman",
+      "the foreman",
+      "the accountant",
+      "the dispatcher",
+      "the inspector"
+    ],
+    "causes": [
+      "failure to keep distance from tenants",
+      "eating at the workstation, as the food",
+      "unauthorized departure from life",
+      "breach of safety regulations",
+      "excessive faith in the hard hat",
+      "failure to attend own rescue",
+      "overestimating the crowbar",
+      "close contact with the workforce",
+      "skipping lunch, then becoming it",
+      "refusal to leave on time",
+      "saving ammo until the very end",
+      "visiting management without an appointment",
+      "a personal audience with “{nick}”",
+      "an attempt to settle things amicably"
+    ],
+    "cargos": [
+      "left felt boots, 40 pairs",
+      "flat-pack coffin, qty 1",
+      "“Farewell” cake",
+      "strict-reporting forms",
+      "used hard hats, stained",
+      "canned brains",
+      "state-owned ficus, potted",
+      "founder's bust, plaster",
+      "certificates of merit, stack",
+      "granny's pickles, 3 L",
+      "used light bulbs, 20 pcs",
+      "false teeth, one crate",
+      "aquarium with piranhas",
+      "tinned stew, crate (bulging)",
+      "a cat in a bag",
+      "urn with ashes (wrong one)",
+      "round stamps, one sack",
+      "crystal set for 12",
+      "roasted seeds, one sack",
+      "children's gas masks",
+      "piano (out of tune)",
+      "zombie slippers, 50 pairs",
+      "engraved award shovel",
+      "eggs, 100 (fragile!)"
+    ]
+  },
+  "boss": {
+    "namePattern": "{mod} {noun} “{nick}”",
+    "chassis": {
+      "brute": {
+        "nouns": [
+          {
+            "s": "Bruiser",
+            "g": "m"
+          },
+          {
+            "s": "Heavy",
+            "g": "m"
+          },
+          {
+            "s": "Loader",
+            "g": "m"
+          },
+          {
+            "s": "Site Boss",
+            "g": "m"
+          },
+          {
+            "s": "Storekeeper",
+            "g": "m"
+          }
+        ],
+        "titles": ["Head of Heavy Storage", "Loading Crew Foreman", "Chief of Workplace Safety", "Stairwell Supervisor"]
+      },
+      "crawler": {
+        "nouns": [
+          {
+            "s": "Crawler",
+            "g": "m"
+          },
+          {
+            "s": "Centipede",
+            "g": "m"
+          },
+          {
+            "s": "Caterpillar",
+            "g": "m"
+          },
+          {
+            "s": "Basement Dweller",
+            "g": "m"
+          },
+          {
+            "s": "Millipede",
+            "g": "m"
+          }
+        ],
+        "titles": [
+          "Keeper of Basement No. {n}",
+          "Heating Main Inspector",
+          "Head of Sewerage",
+          "Chief of the Lower Floor"
+        ]
+      },
+      "truck": {
+        "nouns": [
+          {
+            "s": "Garbage Truck",
+            "g": "m"
+          },
+          {
+            "s": "Dump Truck",
+            "g": "m"
+          },
+          {
+            "s": "Snack Van",
+            "g": "m"
+          },
+          {
+            "s": "Street Sweeper",
+            "g": "m"
+          },
+          {
+            "s": "Steamroller",
+            "g": "m"
+          }
+        ],
+        "titles": [
+          "Head of Motor Pool No. {n}",
+          "Acting Director of the Depot",
+          "Garage Manager",
+          "Senior Tenant Removal Officer"
+        ]
+      },
+      "cyborg": {
+        "nouns": [
+          {
+            "s": "Cyborg",
+            "g": "m"
+          },
+          {
+            "s": "Robo-Watchman",
+            "g": "m"
+          },
+          {
+            "s": "Turnstile",
+            "g": "m"
+          },
+          {
+            "s": "Unit",
+            "g": "m"
+          },
+          {
+            "s": "Adding Machine",
+            "g": "m"
+          }
+        ],
+        "titles": ["Acting Chief Engineer", "Head of the Computing Center", "Operator of Itself", "Head of Automation"]
+      }
+    },
+    "mods": {
+      "armored": ["Armored", "Galvanized", "Reinforced", "Bulletproof"],
+      "enrage": ["Furious", "Sleep-Deprived", "Short-Tempered", "Irritable"],
+      "split": ["Two-Part", "Divisible", "Flat-Pack", "Duplicate"],
+      "regen": ["Self-Healing", "Unscrappable", "Evergreen", "Hard-Wearing"],
+      "none": ["Honored", "Senior", "Responsible", "Hereditary"]
+    },
+    "weapons": {
+      "charge": {
+        "nicks": ["Battering Ram", "Express", "No Brakes", "Rush Hour", "Coming Through", "Run-Up"],
+        "tags": ["master of the running start", "wall-sprint champion"],
+        "lines": [
+          "Stand aside! You are on my quota.",
+          "Brakes have been written off.",
+          "Overtaking now. Through you.",
+          "Do not block the aisle. You are the aisle."
+        ]
+      },
+      "barrage": {
+        "nicks": ["Hole Punch", "Volley", "Spray", "Mass Mailing", "Burst", "Buckshot"],
+        "tags": ["part-time marksman", "top of the class in spraying"],
+        "lines": [
+          "Sign for delivery. In triplicate.",
+          "Plenty for everyone. No one left out.",
+          "Visitors are received in bursts.",
+          "Complaints accepted. Replies in lead."
+        ]
+      },
+      "shockwave": {
+        "nicks": ["Jackhammer", "Sledgehammer", "Stomper", "Pile Driver", "Aftershock", "Thump"],
+        "tags": ["shock worker", "honorary stomper"],
+        "lines": [
+          "Quiet on site! This will be loud.",
+          "Only I am cleared to stomp.",
+          "Floor inspected. Now for you.",
+          "Hold the handrail. It won't help."
+        ]
+      },
+      "summon": {
+        "nicks": ["Staff Meeting", "All Hands", "Cleanup Day", "Union Rep", "Roll Call", "Quorum"],
+        "tags": ["union rep", "meeting chair"],
+        "lines": [
+          "All staff to me! Attendance mandatory.",
+          "General meeting called. He is the agenda.",
+          "I can't do this alone. Nor will I.",
+          "We have a quorum. Let the debate begin."
+        ]
+      },
+      "flame": {
+        "nicks": ["Pilot Light", "Blowtorch", "Barbecue", "Stoker", "Lighter", "Smoke Break"],
+        "tags": ["fire inspector", "officer in charge of ignition"],
+        "lines": [
+          "No smoking. Burning is by schedule.",
+          "The extinguisher has expired. So have you.",
+          "Heating season is open. Ahead of schedule.",
+          "The fire drill is a drill. The fire is not."
+        ]
+      },
+      "mines": {
+        "nicks": ["Surprise", "Garden Rake", "Stash", "Little Gift", "Tripwire", "Sapper"],
+        "tags": ["amateur sapper", "head of the mine store"],
+        "lines": [
+          "Keep off the grass. The grass is mined.",
+          "Watch your step. Though it's too late.",
+          "A few things were left here. Everywhere.",
+          "Caution: a surprise from management."
+        ]
+      }
+    }
+  },
+  "texts": {
+    "briefing": {
+      "titles": [
+        ["WAYBILL No. {n}", "DELIVERY ORDER No. {n}", "ROUTE SHEET No. {level}", "COURIER'S MEMO", "DELIVERY No. {n}"],
+        [
+          "URGENT WAYBILL No. {n}",
+          "TELEGRAM No. {n}",
+          "ROUTE SHEET No. {level}",
+          "EXPRESS DELIVERY No. {n}",
+          "ATTENTION ALL COURIERS"
+        ],
+        [
+          "DELIVERY PLAN, ITEM {level}",
+          "WAYBILL No. {n} (POSTHUMOUS)",
+          "ROUTE SHEET No. {level}",
+          "DELIVERY No. {n}, AT ANY COST",
+          "FINAL NOTICE"
+        ]
+      ],
+      "situation": [
+        [
+          "{city}: water and residents temporarily shut off.",
+          "{city}: complaints of noise, smell and biting.",
+          "In {city}, tenants are eating neighbors. Unlicensed.",
+          "{city}: the lift is out of order. So are the tenants.",
+          "A complaint left {city}. The sender did not.",
+          "{city}: minor faults in the population.",
+          "{city}: {official} is bitten but still on duty.",
+          "Days without a bite in {city}: 0. Fix it.",
+          "{city}: cleanup day is off. Culprits chewing.",
+          "{city}: {official} requests anyone at all."
+        ],
+        [
+          "{city} is out of control and out of residents.",
+          "{city} is not answering. It is chewing.",
+          "In {city}, power has passed to the hungry.",
+          "{city}: the committee stayed. As lunch.",
+          "{city}: evacuation went fine. Elsewhere.",
+          "{city} has more paperwork than survivors.",
+          "{city} is now a zone of increased appetite.",
+          "{city}: {official} leads the mob. From inside.",
+          "{city}: district closed for a tenant recount.",
+          "{city}: {official} gave a full report: “Uuuh.”"
+        ],
+        [
+          "{city} is written off. Its targets are not.",
+          "Region written off. {city} is still in the plan.",
+          "{city} is off the books. You are not.",
+          "{city}: not on the map, still on the report.",
+          "No one alive in {city}. Figures still due.",
+          "{city} does not exist. Attendance is mandatory.",
+          "{city}: all written off, except the duties.",
+          "Nobody left to save in {city}. Proceed.",
+          "{city}: {official} written off, signature due.",
+          "{city}: {official} long eaten, report overdue."
+        ]
+      ],
+      "task": [
+        "Find {keyAcc}, get {to}, hand over the cargo.",
+        "The recipient is {at}. No entry without {keyGen}.",
+        "Order of work: {keyNom}, {placeNom}, signature.",
+        "The recipient is locked {at}. Knock with a crowbar.",
+        "The recipient sits {at} and won't open.",
+        "{KeyAcc} is in town. The recipient is {at}.",
+        "Without {keyGen}, {placeGen} stays shut. Cargo or not.",
+        "Get {keyAcc}, get {to}, get a signature."
+      ],
+      "safety": [
+        "Keep your hard hat on. Even posthumously.",
+        "Lunch is provided. Try not to be it.",
+        "Daily allowance is paid to survivors only.",
+        "Management is not liable for bites.",
+        "Return the crowbar. Preferably in person.",
+        "File the report in triplicate. Alive.",
+        "Expenses are refunded on return. If any.",
+        "Do not feed the tenants. Yourself included.",
+        "Bites do not qualify for sick leave.",
+        "Report your own death in advance, in writing.",
+        "Overtime is unpaid. So is dying.",
+        "Work quietly: the tenants are resting. Forever.",
+        "You have been briefed. No complaints accepted.",
+        "Ammo is state property. Misses are on you.",
+        "In case of panic, preserve the paperwork.",
+        "Dying during work hours is prohibited.",
+        "On meeting a tenant, present your crowbar.",
+        "Look after the uniform. Someone will need it next.",
+        "No return ticket was purchased. Budget cuts.",
+        "Questions after the shift. If anyone is left.",
+        "Keep hands out. Especially your own.",
+        "Bitten staff may not board the bus.",
+        "Output quota: one manager per shift.",
+        "Returning alive is preferred, not required."
+      ]
+    },
+    "waybill": {
+      "to": [
+        "{Official} “{nick}”, by hand only",
+        "{Official} “{nick}” (if still alive)",
+        "Comrade “{nick}”, {official}",
+        "{Official}, known as “{nick}”",
+        "“{nick}”, {official}. Bites",
+        "{Official} “{nick}”, against signature"
+      ],
+      "address": [
+        "{city}, {placeNom}",
+        "{city}, {placeNom}, window {n}",
+        "{city}, {placeNom}, open 24/7",
+        "{city}, {placeNom}. Knock long",
+        "{city}, {placeNom}, rear entrance"
+      ],
+      "notes": [
+        "The cargo is fragile. You are not. It costs more.",
+        "A hit in the back is a hit on the cargo.",
+        "Do not tip. Do not bite. Do not drop.",
+        "Pay depends on condition. Dents are deducted.",
+        "Cargo on your back. Zombies too. Look behind you.",
+        "Intact cargo earns a bonus. Dented earns a memo.",
+        "Your back is the packaging. Mind the packaging.",
+        "Do not open the cargo. Do not eat it either."
+      ]
+    },
+    "objectiveKey": [
+      "Find: {keyFull}",
+      "Obtain: {keyFull}",
+      "Locate: {keyFull}",
+      "Required: {keyFull}",
+      "Find {keyAcc}"
+    ],
+    "objectiveBoss": [
+      "Hand it over {at}",
+      "Deliver it {to}",
+      "Get a signature {at}",
+      "Sign it over {at}",
+      "Find the recipient {at}",
+      "Deliver to the recipient"
+    ],
+    "keyPickup": [
+      "Received: {keyNom}. Sign here.",
+      "{KeyNom}: qty 1. Do not lose.",
+      "{KeyNom} secured. Return after shift.",
+      "Added to inventory: {keyNom}.",
+      "Got {keyAcc}. Next: {placeNom}.",
+      "Found: {keyNom}. Owner did not object."
+    ],
+    "doorLocked": [
+      "No entry without {keyGen}.",
+      "Closed for lunch. Required: {keyNom}.",
+      "Admission only with {keyGen}.",
+      "Knocking is useless. Bring {keyAcc}.",
+      "No {keyNom}, no appointment.",
+      "Closed. The recipient is busy."
+    ],
+    "bossDefeated": [
+      "“{nick}” accepted the cargo. Signed with teeth.",
+      "The recipient signed. Where he could.",
+      "Delivered in person. The recipient lay down.",
+      "Delivered {at}. No complaints. No recipient.",
+      "“{nick}”: signature obtained. By crowbar.",
+      "Office hours over. Cargo left by the body.",
+      "The recipient waived all claims. Forever.",
+      "Thanks noted. No tip."
+    ],
+    "outro": {
+      "titles": ["CARGO DELIVERED", "ACCEPTANCE REPORT No. {n}", "SIGN FOR RECEIPT", "DELIVERY No. {n} CLOSED"],
+      "done": [
+        "{city}: cargo delivered. No complaints. Anymore.",
+        "{city}: delivered. Nobody left to sign.",
+        "{city} was waiting for this cargo. It got it.",
+        "{city}: received intact. The recipient was not.",
+        "Cargo dropped, {city} closed for airing.",
+        "{city}: delivery 100%. Population: 0%.",
+        "Delivery to {city} accepted. Without a signature.",
+        "{city} is struck off the address list."
+      ],
+      "hook": [
+        [
+          "Next address: {next}. They're waiting too.",
+          "While you're out, drop by {next}. Small stuff.",
+          "The bus to {next} leaves in an hour. Bring the cargo.",
+          "{next} placed an order too. Day off cancelled.",
+          "Rest is cancelled: {next} called. It growled.",
+          "Since you're nearby: {next}. Won't take long."
+        ],
+        [
+          "Next up: {next}. It has stopped calling.",
+          "{next} paid in advance. Set off.",
+          "Next on the list: {next}. It is a long list.",
+          "{next} has the same problem, only bigger.",
+          "Leave postponed. Reason: {next}.",
+          "Only an empty crate came back from {next}."
+        ],
+        [
+          "{next} is written off. The parcel is not. Go.",
+          "The plan says {next}. The plan is not up for debate.",
+          "{next} is listed as empty. Deliver in person.",
+          "Your pay is in {next}. Find the cashier.",
+          "Next: {next}. The plan is on fire. So is the rest.",
+          "Before quarter's end: {next}. And all the others."
+        ]
+      ]
+    },
+    "death": {
+      "titles": ["CARGO LOSS REPORT No. {n}", "ACCIDENT REPORT No. {n}", "NON-DELIVERY RECORD No. {n}"],
+      "place": [
+        "Place of cargo loss: {city}.",
+        "Courier departed in {city}. So did the cargo.",
+        "{city}: one courier and one parcel short.",
+        "Delivery to {city} closed ahead of schedule."
+      ],
+      "cause": ["Cause: {cause}.", "Established: {cause}.", "Panel's diagnosis: {cause}."],
+      "verdict": [
+        "Finding: own fault. The hard hat must be returned.",
+        "Finding: the briefing was given. It did not help.",
+        "Report signed by {official}. With teeth.",
+        "Cost of the cargo to be recovered posthumously.",
+        "Send the next courier down the route.",
+        "No time off is granted for dying.",
+        "The recipient is waiting. Claims sent to the family.",
+        "{Official} mourns. Through the usual channels.",
+        "Family gets a certificate. Backpack comes back.",
+        "Classed as a workplace incident. And the last one."
+      ]
+    },
+    "goals": {
+      "halves": {
+        "task": [
+          "{KeyNom}: two halves, in different districts.",
+          "Assemble {keyAcc} from two halves. Then: {placeNom}.",
+          "The halves of {keyAcc} are scattered. Find both.",
+          "Order of work: two halves, {placeNom}, recipient."
+        ],
+        "objective": ["Collect halves of {keyAcc}", "Find both halves", "Halves: find both", "Collect both halves"],
+        "part": [
+          "One half found. The other is elsewhere.",
+          "One half. Find the other.",
+          "Half of {keyAcc} received.",
+          "Half the job done. Literally."
+        ],
+        "pickup": [
+          "The halves match. The door is open.",
+          "Taped together. The door is open.",
+          "{KeyNom} assembled. Sign here.",
+          "Both halves in place. Proceed."
+        ],
+        "door": [
+          "Half of {keyAcc} is not enough.",
+          "Accepted only in one piece.",
+          "No entry without the other half.",
+          "Incomplete set. Office closed."
+        ]
+      },
+      "carrier": {
+        "task": [
+          "A carrier took {keyAcc}. Catch and seize.",
+          "The carrier has {keyAcc}. He runs faster than you.",
+          "The {keyNom} carrier roams his own district.",
+          "Order of work: carrier, {keyNom}, {placeNom}."
+        ],
+        "objective": [
+          "Take {keyAcc} from the carrier",
+          "Catch the carrier",
+          "Find the {keyNom} carrier",
+          "Seize from the carrier"
+        ],
+        "part": [
+          "Carrier written off. {KeyNom} dropped.",
+          "Carrier dismissed. Pick up {keyAcc}.",
+          "Seizure successful. Pick it up.",
+          "The carrier is down. Check the floor."
+        ],
+        "pickup": [
+          "Seized: {keyNom}. The door is open.",
+          "{KeyNom} is yours. No objections.",
+          "Confiscated. Sign here.",
+          "Trophy filed. The door is open."
+        ],
+        "door": [
+          "The carrier has {keyAcc}. Run.",
+          "No entry without {keyGen}.",
+          "The carrier did not show. Closed.",
+          "Find the carrier. We will wait."
+        ]
+      },
+      "switches": {
+        "task": [
+          "Flip three breakers, then go {to}.",
+          "No power. Three breakers, three districts.",
+          "Breakers: use the crowbar. Then: {placeNom}.",
+          "Order of work: power, {placeNom}, recipient."
+        ],
+        "objective": ["Flip the breakers", "Restore power: 3 breakers", "Breakers: switch on", "Restore power"],
+        "part": [
+          "Click. Something started humming.",
+          "One down. The block woke up.",
+          "Breaker on. Company incoming.",
+          "Power flows. So do zombies."
+        ],
+        "pickup": [
+          "Power is on. The door is open.",
+          "All breakers on. Come in.",
+          "Power restored. The lock clicked.",
+          "Lights on. Management is shocked."
+        ],
+        "door": [
+          "No power. The lock is dead.",
+          "De-energized. Flip the breakers.",
+          "Electric lock. No power, no entry.",
+          "Power first, office later."
+        ]
+      }
+    },
+    "rumors": {
+      "fixed": [
+        "KEEP OUT — DANGER OF LUNCH",
+        "HOUSING OFFICE SHUT. FOREVER",
+        "NO WATER. NO TENANTS EITHER",
+        "HUNGRY ATTENDANCE MANDATORY",
+        "NO CRAWLING ON THE GRASS",
+        "NO MOANING AFTER 11 PM",
+        "BEWARE OF THE WATCHMAN",
+        "NO EXIT. ENTRANCE ONLY",
+        "DO NOT EAT THE NEIGHBORS",
+        "KILROY WAS HERE. WAS",
+        "YOU BITE, YOU APOLOGIZE",
+        "DO NOT FEED THE LIFT",
+        "DEBTORS EATEN. THANK YOU",
+        "NO BRAINS HERE. DON'T KNOCK",
+        "FREE NEIGHBOR. COLLECT ASAP",
+        "QUIET! DIGESTION UNDERWAY",
+        "TABLE MANNERS FOR THE MASSES",
+        "BITE QUOTA FULFILLED",
+        "BODY COLLECTION: THURSDAYS",
+        "NO ENTRY FOR THE LIVING",
+        "DO NOT LEAN ON THE TENANTS",
+        "LUNCH 1 TO 2. LUNCH IS YOU",
+        "ONE HARD HAT IN, ONE OUT",
+        "WE TAKE BOTTLES AND TENANTS",
+        "DO NOT OPEN. FOR ANYONE",
+        "STAIRWELL CLEANING: NEVER",
+        "HANDS OFF. SLIME IS TAKEN",
+        "WHO'S LAST? I'M AFTER YOU",
+        "WATCHMAN MISSING. DON'T LOOK",
+        "CLOSED FOR A CORPSE COUNT",
+        "MIND YOUR HEAD. IT'S TASTY",
+        "NO STANDING. LYING ONLY",
+        "LIGHTS OFF: THEY WILL WAKE",
+        "COMPLAINTS BOOK WAS EATEN",
+        "5 MIN BREAK. SNACK IS YOU",
+        "HEATING IS COMING. LATER",
+        "DO NOT BITE THE COURIER",
+        "PARCELS ARE NOT FOOD",
+        "DOOR-TO-DOOR. NO DOOR",
+        "DO NOT TIP. DO NOT CHEW"
+      ],
+      "slotted": [
+        "{NICK} SEES EVERYTHING",
+        "{NICK} IS IN ON WEDNESDAYS",
+        "{PLACENOM} AHEAD. GOOD LUCK",
+        "NO {KEYNOM} ISSUED HERE",
+        "DO NOT WAKE: {NICK}",
+        "SOMEONE IS {AT}. EATING"
+      ]
+    }
+  }
+}

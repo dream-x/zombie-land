@@ -1,0 +1,34 @@
+/* Сенсорное управление: слой стиков под табличками (#ui — 10), над игрой и эффектами */
+#touch { display: none; position: fixed; inset: 0; z-index: 8; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.touch #touch { display: block; }
+html.touch body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+html.touch #game canvas { touch-action: none; }
+html.touch input, html.touch textarea { -webkit-user-select: text; user-select: text; }
+
+#touch .stick { display: none; position: absolute; border-radius: 50%; border: 2px solid rgba(240, 230, 200, 0.45); background: rgba(20, 16, 28, 0.25); pointer-events: none; }
+#touch .stick.on { display: block; }
+#touch .stick i { position: absolute; left: 50%; top: 50%; width: 44%; height: 44%; margin: -22% 0 0 -22%; border-radius: 50%; background: rgba(240, 230, 200, 0.6); border: 2px solid rgba(20, 16, 28, 0.7); }
+#touch .stick.aim { border-color: rgba(255, 210, 31, 0.6); }
+#touch .stick.aim i { background: rgba(255, 210, 31, 0.75); }
+
+/* кнопки — только в игре (rig ставит data-play), по центру снизу: большие пальцы их не закрывают */
+#touch .tbtns { display: none; position: absolute; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); gap: 12px; }
+html[data-play] #touch .tbtns { display: flex; }
+#touch .tbtns button { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(240, 230, 200, 0.6); background: rgba(20, 16, 28, 0.55); color: #f0e6c8; font: 16px/1 'Russo One', sans-serif; padding: 0; touch-action: manipulation; }
+#touch .tbtns button:active { background: rgba(255, 210, 31, 0.8); color: #14101c; }
+
+/* нажимаемые подсказки на табличках: «заново», «меню», «выехать» */
+.tk { font: inherit; text-transform: inherit; letter-spacing: inherit; color: var(--paper, #f0e6c8); background: var(--ink, #14101c); border: 0; padding: 0.7em 1.3em; margin: 0.3em 0.25em 0; min-height: 44px; min-width: 96px; box-shadow: 0.2em 0.2em 0 rgba(0, 0, 0, 0.35); touch-action: manipulation; }
+.tk:active { background: var(--red, #e02b2b); }
+html.touch .slot { min-height: 34px; touch-action: manipulation; pointer-events: auto; position: relative; z-index: 1; }
+/* на узком экране таблички читаемее */
+html.touch { --u: clamp(8px, 1.2vw, 14px); }
+
+/* телефон держат вертикально — просим повернуть */
+#rotate { display: none; position: fixed; inset: 0; z-index: 100; background: #0d0a14; color: #f0e6c8; align-items: center; justify-content: center; text-align: center; font: 20px/1.3 'Russo One', sans-serif; padding: 24px; }
+#rotate b { display: block; font-size: 64px; color: #ffd21f; margin-bottom: 12px; }
+@media (orientation: portrait) { html.touch #rotate { display: flex; } }
+/* клавиши на кнопках пальцам не нужны */
+html.touch button kbd { display: none; }
+/* таблички сами касаний не принимают (pointer-events: none), а кнопки на них — должны: иначе палец уходит в стики */
+.tk { pointer-events: auto; }

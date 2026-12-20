@@ -1,0 +1,5 @@
+[
+  {"t": 0.3, "key": "Digit1"},
+  {"t": 0.5, "eval": "(()=>{const G=window.__GAME__,s=G.city(),w=s.world,p=s.plan.pois.find(q=>q.kind==='siren'),st=s.pois.list[p.id];const c=p.data.cells[0];G.bot((c.cx+.5)*16,(c.cy+.5)*16)})()"},
+  {"t": 5.0, "eval": "(()=>{const G=window.__GAME__,s=G.city(),w=s.world,p=s.plan.pois.find(q=>q.kind==='siren'),st=s.pois.list[p.id];const b=p.data.spots[0];G.botHit(b.x,b.y)})()"}
+]

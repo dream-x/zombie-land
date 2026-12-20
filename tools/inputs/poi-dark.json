@@ -1,0 +1,6 @@
+[
+  {"t": 0.3, "eval": "window.__GAME__.autoAim = true"},
+  {"t": 0.5, "eval": "(()=>{const G=window.__GAME__,s=G.city(),w=s.world,p=s.plan.pois.find(q=>q.kind==='dark'),st=s.pois.list[p.id];G.bot(p.x,p.y)})()"},
+  {"t": 2.5, "eval": "window.__GAME__.city().pois.lantern = 0"},
+  {"t": 2.6, "keydown": "Space"}
+]

@@ -1,0 +1,164 @@
+/* Главное меню: за плакатом размытая живая арена (menuLive.ts), сам плакат — широкая бумажная карточка.
+   --u здесь считается и от высоты окна, чтобы карточка влезала в 1280×720 и не разрасталась на 1920×1080. */
+.menu-ov { --u: min(clamp(7px, 0.9vw, 14px), 1.6vh); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--void); font-size: var(--u); }
+.menu-bg { position: absolute; left: -2%; top: -2%; width: 104%; height: 104%; image-rendering: pixelated; filter: blur(2px) saturate(0.9); }
+.menu-ov::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, rgba(13, 10, 20, 0.2) 40%, rgba(13, 10, 20, 0.65) 100%); }
+
+.menu { position: relative; z-index: 1; box-sizing: border-box; width: min(94vw, calc(var(--u) * 84)); max-height: 96vh; overflow-y: auto;
+  padding: calc(var(--u) * 0.9) calc(var(--u) * 1.6) calc(var(--u) * 0.8); font-size: 1.1em; opacity: 1;
+  border-width: calc(var(--u) * 0.3);
+  box-shadow: 0 calc(var(--u) * 0.6) 0 rgba(8, 3, 18, 0.6), inset 0 0 0 calc(var(--u) * 0.15) #fff8e6;
+  animation: menu-in 0.35s cubic-bezier(0.2, 1.3, 0.4, 1); }
+@keyframes menu-in { from { transform: translateY(calc(var(--u) * 2.4)) scale(0.96); opacity: 0; } }
+.menu .hud-label { display: block; font-size: 0.85em; margin: calc(var(--u) * 0.7) 0 calc(var(--u) * 0.35); padding-bottom: 0.1em; border-bottom: calc(var(--u) * 0.18) solid var(--ink); }
+.menu kbd { display: inline-block; font: 0.7em/1.25 'Russo One', sans-serif; text-transform: uppercase; color: var(--ink); background: var(--paper); border: calc(var(--u) * 0.15) solid var(--ink); border-bottom-width: calc(var(--u) * 0.3); padding: 0 0.4em; margin-left: 0.6em; vertical-align: 0.15em; }
+.menu button { cursor: pointer; }
+.menu button:focus-visible { outline: calc(var(--u) * 0.3) solid var(--red); outline-offset: calc(var(--u) * 0.1); position: relative; z-index: 1; }
+
+/* шапка: красный кикер, огромный заголовок с красной тенью-оттиском, жёлтая лента слогана */
+.menu-head { text-align: center; }
+.menu-kicker { font: 0.85em 'Russo One', sans-serif; color: var(--red); letter-spacing: 0.3em; }
+.menu-title { margin: calc(var(--u) * 0.15) 0 0; font: calc(var(--u) * 5.6)/1 'Russo One', sans-serif; letter-spacing: 0.03em; color: var(--ink); text-shadow: calc(var(--u) * 0.4) calc(var(--u) * 0.4) 0 var(--red); }
+.menu-sub { display: inline-block; margin-top: calc(var(--u) * 0.5); padding: 0.15em 0.9em; background: var(--yellow); border: calc(var(--u) * 0.18) solid var(--ink); transform: rotate(-1deg); font-size: 0.95em; letter-spacing: 0.08em; }
+
+/* живые портреты: вы, четыре зомби, босс */
+.menu-cast { display: flex; justify-content: center; gap: calc(var(--u) * 1.5); margin: calc(var(--u) * 0.9) 0 calc(var(--u) * 0.2); }
+.menu-cast figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 0.3); }
+.menu-cast canvas { width: calc(var(--u) * 6.8); height: calc(var(--u) * 6.8); image-rendering: pixelated; background: #241a33; border: calc(var(--u) * 0.25) solid var(--ink); box-shadow: 0 calc(var(--u) * 0.3) 0 rgba(10, 5, 22, 0.4); }
+.menu-cast figcaption { font: 0.72em 'Russo One', sans-serif; letter-spacing: 0.08em; padding: 0 0.4em; }
+.menu-cast figure:first-child figcaption { background: var(--yellow); }
+.menu-cast figure:last-child figcaption { background: var(--red); color: var(--paper); }
+
+/* две колонки: слева имя, режим, рекорд, кнопки, управление; справа доска почёта или настройки */
+.menu-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--u) * 2); }
+.menu-cols > section { min-width: 0; }
+.menu-name { display: grid; grid-template-columns: auto 1fr; gap: calc(var(--u) * 0.6); align-items: center; margin: calc(var(--u) * 0.6) 0; }
+.menu-name .hud-label { margin: 0; border: 0; padding: 0; }
+.menu-name input { font: inherit; text-transform: none; background: transparent; border: 0; border-bottom: calc(var(--u) * 0.2) solid var(--ink); color: var(--ink); outline: none; padding: 0 calc(var(--u) * 0.2); min-width: 0; }
+.menu-modes { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 0.7); }
+.menu .menu-mode { font: inherit; text-align: left; background: transparent; color: var(--ink); border: calc(var(--u) * 0.2) solid var(--ink); padding: calc(var(--u) * 0.4) calc(var(--u) * 0.6); opacity: 0.6; transition: transform 0.1s; }
+.menu .menu-mode:hover { opacity: 0.85; }
+.menu .menu-mode b { display: block; font: 1.6em/1.1 'Russo One', sans-serif; text-transform: uppercase; }
+.menu .menu-mode span { display: block; font-size: 0.78em; text-transform: none; line-height: 1.2; }
+.menu .menu-mode.on { background: var(--yellow); opacity: 1; box-shadow: calc(var(--u) * 0.3) calc(var(--u) * 0.3) 0 var(--ink); transform: rotate(-0.6deg); }
+
+.menu-best { display: flex; align-items: baseline; gap: 0.5em; margin: calc(var(--u) * 0.8) 0; letter-spacing: 0.06em; }
+.menu-best b { font: 1.25em 'Russo One', sans-serif; background: var(--ink); color: var(--yellow); padding: 0.05em 0.5em; font-variant-numeric: tabular-nums; }
+.menu-best i { font-style: normal; font-size: 0.85em; text-transform: none; }
+
+/* «Играть» — большая жёлтая, дышит; под ней «Как играть», «Настройки», язык */
+.menu .menu-play { display: block; width: 100%; font: 1.9em/1.1 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.1em; background: var(--yellow); color: var(--ink);
+  border: calc(var(--u) * 0.25) solid var(--ink); box-shadow: 0 calc(var(--u) * 0.45) 0 var(--ink); padding: 0.3em 0.5em;
+  transition: transform 0.1s, box-shadow 0.1s; animation: menu-glow 1.6s ease-in-out infinite; }
+.menu .menu-play:hover { transform: translateY(-2px); box-shadow: 0 calc(var(--u) * 0.6) 0 var(--ink); }
+.menu .menu-play:active { transform: translateY(3px); box-shadow: 0 calc(var(--u) * 0.15) 0 var(--ink); }
+.menu .menu-play kbd { font-size: 0.4em; }
+@keyframes menu-glow { 50% { filter: brightness(1.12); } }
+.menu-row { display: grid; grid-template-columns: auto auto 1fr auto; gap: calc(var(--u) * 0.5); margin-top: calc(var(--u) * 1); }
+.menu .menu-btn { font: 1em/1.2 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; background: var(--paper); color: var(--ink); border: calc(var(--u) * 0.2) solid var(--ink); padding: 0.4em 0.7em; box-shadow: 0 calc(var(--u) * 0.25) 0 var(--ink); white-space: nowrap; }
+.menu .menu-btn:hover { background: #fff4d6; }
+.menu .menu-btn.on { background: var(--ink); color: var(--yellow); }
+.menu .menu-btn kbd { font-size: 0.9em; vertical-align: 0; }
+.menu .menu-btn.on kbd { color: var(--ink); }
+.menu .menu-lang-btn { background: var(--yellow); }
+
+/* «Лаборатория» — красная, это тильда; открыта — тушью с жёлтым */
+.menu .menu-lab-btn { background: var(--red); color: var(--paper); }
+.menu .menu-lab-btn:hover { background: #f04a3a; }
+.menu .menu-lab-btn kbd { color: var(--ink); }
+.menu .menu-btn.menu-lab-btn.on { background: var(--ink); color: var(--yellow); }
+
+/* сетка управления; тильда подсвечена — это лаборатория */
+.menu-keys { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: calc(var(--u) * 0.25) calc(var(--u) * 1.2); font-size: 0.85em; text-transform: none; }
+.menu-keys div { display: flex; align-items: baseline; gap: 0.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu-keys kbd { margin-left: 0; flex-shrink: 0; font-size: 0.8em; }
+.menu-keys .hot { background: var(--yellow); margin: 0 -0.3em; padding: 0 0.3em; }
+
+/* доска почёта */
+.menu ol { list-style: none; margin: calc(var(--u) * 0.2) 0 calc(var(--u) * 0.5); padding: 0; font-size: 0.95em; }
+.menu li { display: grid; grid-template-columns: 1.6em 1fr auto 5.5em; gap: calc(var(--u) * 0.5); border-bottom: 1px dashed var(--ink); padding: 0.12em 0.2em; }
+.menu li:first-child { background: var(--yellow); }
+.menu li em { font-style: normal; text-transform: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu li span { font-family: 'Russo One', sans-serif; text-align: right; }
+.menu li i { font-style: normal; font-size: 0.85em; text-align: right; }
+.menu ol.city li { grid-template-columns: 1.6em 1fr auto 13em; }
+.menu ol.city li i { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu-empty, .menu-stats { font-size: 0.85em; text-transform: none; margin: calc(var(--u) * 0.4) 0; }
+.menu-empty { padding: calc(var(--u) * 1.2) 0; text-align: center; border: calc(var(--u) * 0.15) dashed var(--ink); }
+
+/* лаборатория вместо доски почёта: высота колонки слева, список чисел прокручивается */
+.menu-lab { height: calc(var(--u) * 30.5); margin-top: calc(var(--u) * 0.6); font-size: 0.95em; }
+
+/* настройки вместо доски почёта (строки — в pause.css) */
+.menu .settings .set-row { margin: calc(var(--u) * 0.3) 0; }
+
+.menu-foot { display: flex; justify-content: space-between; gap: calc(var(--u) * 1.5); flex-wrap: wrap; margin-top: calc(var(--u) * 0.9); padding-top: calc(var(--u) * 0.4); border-top: 1px dashed var(--ink); font-size: 0.78em; text-transform: none; }
+
+/* «Как играть»: три колонки памятки, жёлтая плашка про тильду, «Понятно» */
+.howto { font-size: 1.08em; }
+.howto-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(var(--u) * 1.8); margin-top: calc(var(--u) * 0.4); }
+.howto p { margin: 0 0 0.55em; text-transform: none; letter-spacing: 0.01em; line-height: 1.24; font-size: 0.92em; }
+.howto p b { font: 1em 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; margin-right: 0.15em; }
+/* строка с картинкой: картинка слева отдельной колонкой */
+.howto p.ico { position: relative; padding-left: 3.1em; min-height: 2.4em; }
+.howto p.ico img { position: absolute; left: 0; top: 0.1em; width: 2.6em; height: 2.2em; object-fit: contain; image-rendering: pixelated; }
+.howto section:first-child > p:nth-of-type(-n + 2) b { color: var(--red); }
+.howto-tilde { display: flex; align-items: center; gap: 0.5em; margin: calc(var(--u) * 0.6) 0 calc(var(--u) * 1); padding: 0.45em 0.9em; background: var(--yellow); border: calc(var(--u) * 0.22) solid var(--ink); box-shadow: calc(var(--u) * 0.3) calc(var(--u) * 0.3) 0 var(--ink); transform: rotate(-0.6deg); text-transform: none; font-size: 1.05em; }
+.howto-tilde kbd { margin: 0; font-size: 1.15em; padding: 0 0.5em; }
+.howto-tilde span { margin-left: 0.3em; }
+.menu-howto .menu-title { font-size: calc(var(--u) * 4); }
+
+@media (max-width: 760px) {
+  .menu-cols, .howto-cols { grid-template-columns: 1fr; }
+  .menu-cast { gap: calc(var(--u) * 0.6); }
+}
+
+/* значок «Бета» у названия */
+.menu-beta { display: inline-block; vertical-align: top; margin-left: calc(var(--u) * 1); padding: calc(var(--u) * 0.35) calc(var(--u) * 0.8) calc(var(--u) * 0.25); background: var(--yellow, #ffd21f); color: #14101c; font: calc(var(--u) * 1.5)/1 'Russo One', sans-serif; letter-spacing: 0.08em; text-shadow: none; transform: rotate(-5deg); box-shadow: calc(var(--u) * 0.25) calc(var(--u) * 0.25) 0 rgba(0, 0, 0, 0.5); }
+
+/* Горизонтальный телефон. Портреты занимают свободную половину шапки.
+   Действия остаются на первом экране даже при заполненной доске почёта. */
+@media (orientation: landscape) and (max-height: 540px) {
+  html.touch .menu-ov { --u: clamp(8px,2.4vh,12px); }
+  html.touch .menu {
+    width: min(96vw, 1020px);
+    padding: .8em 1em;
+    font-size: clamp(11px, 3.1vh, 15px);
+    overscroll-behavior: contain;
+  }
+  html.touch .menu:not(.menu-howto) { display: grid; grid-template-columns: 1fr 1fr; gap: .45em 1em; }
+  html.touch .menu-cols, html.touch .menu-foot { grid-column: 1/-1; }
+  html.touch .menu-cols { grid-template-columns: 1fr 1fr; column-gap: 1.1em; }
+  html.touch .menu-head { align-self: center; }
+  html.touch .menu-title { font-size: min(4.1vw, 8.4vh); white-space: nowrap; text-shadow: .06em .06em var(--red); }
+  html.touch .menu-beta { font-size: .34em; margin-left: .4em; padding: .3em .45em; }
+  html.touch .menu-kicker { font-size: .73em; letter-spacing: .12em; }
+  html.touch .menu-sub, html.touch .menu-cast figcaption,
+  html.touch .menu-keys, html.touch .menu-row + .hud-label { display: none; }
+  html.touch .menu-cast { gap: .42em; align-items: center; margin: 0; }
+  html.touch .menu-cast canvas { width: min(6vw, 12vh); height: min(6vw, 12vh); }
+  html.touch .menu-mode { padding: .42em .55em; min-height: 52px; }
+  html.touch .menu-mode b { font-size: 1.28em; }
+  html.touch .menu-mode span { font-size: .94em; line-height: 1.12; }
+  html.touch .menu-best { margin: .45em 0; font-size: .91em; }
+  html.touch .menu-play { min-height: 42px; font-size: 1.6em; }
+  html.touch .menu-row { grid-template-columns: 1fr 1fr 1.12fr auto; margin: .7em 0 .25em; }
+  html.touch .menu .menu-btn { padding: .35em .25em; min-height: 36px; font-size: min(1.42vw, 2.85vh); }
+  html.touch .menu-lang-btn { min-width: 34px; }
+  html.touch .menu ol { max-height: 5.2em; overflow-y: auto; }
+  html.touch .menu ol.city { max-height: 3.5em; }
+  html.touch .menu ol.city li { grid-template-columns: 1.4em 1fr auto 9em; }
+  html.touch .menu-empty { padding: .5em .2em; }
+  html.touch .menu .daily-button { min-height: 44px; margin: .45em 0; }
+  html.touch .daily-button .daily-date { padding-inline: .5em; }
+  html.touch .stamp-book { margin-top: .5em; }
+  html.touch .seal { padding: .27em 0; }
+  html.touch .seal svg { width: 1.65em; }
+  html.touch .menu-foot > span:first-child { display: none; }
+  html.touch .menu-foot { margin-top: 0; font-size: .9em; }
+  html.touch .menu-lab { height: 54vh; }
+  html.touch .menu-settings { max-height: 50vh; overflow-y: auto; }
+}

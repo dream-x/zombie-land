@@ -1,0 +1,22 @@
+/* Прокачка между городами: плакат «Курсы повышения квалификации» и значки взятого в HUD */
+.up-plate { left: 50%; top: 48%; transform: translate(-50%, -50%) rotate(-1deg); width: calc(var(--u) * 52); max-width: 94vw; padding-top: 0; font-size: 1.15em; opacity: 0.97; }
+.up-plate[hidden] { display: none; }
+.up-plate.pop { animation: up-pop 0.18s ease-out; }
+@keyframes up-pop { from { transform: translate(-50%, -50%) rotate(-1deg) scale(1.2); } }
+.up-title { background: var(--red); color: var(--paper); font: 1.5em/1.15 'Russo One', sans-serif; letter-spacing: 0.06em; margin: 0 calc(var(--u) * -0.8) calc(var(--u) * 0.4); padding: calc(var(--u) * 0.3) calc(var(--u) * 0.8); }
+.up-sub { display: inline-block; background: var(--yellow); font-family: 'Russo One', sans-serif; font-size: 0.9em; padding: 0 calc(var(--u) * 0.5); margin-bottom: calc(var(--u) * 0.6); text-transform: none; }
+.up-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 0.7); }
+.up-plate .up-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 0.3); font: inherit; text-align: left; color: var(--ink); background: transparent; border: calc(var(--u) * 0.22) solid var(--ink); padding: calc(var(--u) * 0.4) calc(var(--u) * 0.6) calc(var(--u) * 0.5); cursor: pointer; text-transform: none; }
+.up-plate .up-card:hover { background: var(--yellow); }
+.up-card b { font: 1.7em/1 'Russo One', sans-serif; background: var(--ink); color: var(--paper); padding: 0 calc(var(--u) * 0.4); }
+.up-card em { font: 1.15em/1.1 'Russo One', sans-serif; font-style: normal; text-transform: uppercase; }
+.up-card span { font-size: 0.95em; line-height: 1.2; flex: 1; }
+.up-card i { font-style: normal; font-size: 0.8em; width: 100%; border-top: calc(var(--u) * 0.12) dotted var(--ink); padding-top: calc(var(--u) * 0.2); display: flex; justify-content: space-between; text-transform: uppercase; }
+.up-card i s { text-decoration: none; letter-spacing: 0.1em; color: var(--red); }
+.up-card u { display: none; position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%) rotate(-12deg); border: calc(var(--u) * 0.3) solid var(--red); color: var(--red); font: 1.5em/1 'Russo One', sans-serif; text-decoration: none; letter-spacing: 0.08em; padding: calc(var(--u) * 0.15) calc(var(--u) * 0.5); background: rgba(242, 230, 200, 0.9); white-space: nowrap; }
+.up-plate.picked .up-card { opacity: 0.45; cursor: default; }
+.up-plate.picked .up-card.chosen { opacity: 1; background: var(--yellow); }
+.up-plate.picked .up-card.chosen u { display: block; animation: up-stamp 0.16s ease-in; }
+@keyframes up-stamp { from { transform: translate(-50%, -50%) rotate(-12deg) scale(2.2); opacity: 0; } }
+.up-keys { margin-top: calc(var(--u) * 0.6); text-align: center; font-family: 'Russo One', sans-serif; font-size: 0.85em; border-top: calc(var(--u) * 0.2) solid var(--ink); padding-top: calc(var(--u) * 0.25); }
+.hud-ups i { background: var(--yellow) !important; color: var(--ink) !important; }

@@ -1,0 +1,114 @@
+{
+  "size": {
+    "wMin": 30,
+    "wMax": 44,
+    "hMin": 18,
+    "hMax": 26,
+    "wPerLevel": 1.6,
+    "hPerLevel": 0.9,
+    "wJitter": 3,
+    "hJitter": 2
+  },
+  "exit": { "radius": 14, "minDistFrac": 0.6, "apronDepth": 3, "hazardDepth": 2, "text": "floor.warn2" },
+  "limits": { "minFreeFrac": 0.55, "maxFilledFrac": 0.08, "maxRetries": 20 },
+  "evolve": {
+    "population": 24,
+    "generations": 10,
+    "elites": 2,
+    "tournament": 3,
+    "focusShare": 0.5,
+    "crossover": 0.5,
+    "mutation": 0.7,
+    "secondMutation": 0.3,
+    "seam": [0.25, 0.4],
+    "seamVertical": 0.7,
+    "maxRepairFrac": 0.04,
+    "candidates": 3,
+    "placeTries": 4,
+    "lateLevel": 8,
+    "sightSamples": 40,
+    "maxTrapChecks": 10,
+    "blocks": [
+      [1, 1],
+      [2, 1],
+      [1, 2],
+      [2, 2],
+      [2, 3],
+      [3, 2],
+      [4, 1],
+      [1, 4],
+      [5, 1],
+      [1, 5]
+    ],
+    "removeMaxCells": 10,
+    "shiftMaxCells": 12,
+    "shiftMax": 2,
+    "mutations": { "add": 3, "remove": 2, "shift": 2, "door": 3, "mirror": 1 },
+    "targets": {
+      "open": { "early": 0.45, "late": 0.2, "tol": 0.25, "weight": 1 },
+      "chokes": { "early": 2, "late": 8, "tol": 6, "weight": 1 },
+      "sight": { "early": 8.5, "late": 6, "tol": 4, "weight": 1 },
+      "loops": { "early": 3, "late": 8, "tol": 6, "weight": 0.7, "atLeast": true },
+      "traps": { "early": 0, "late": 0, "tol": 2, "weight": 1.2 },
+      "route": { "early": 0.9, "late": 1.15, "tol": 0.4, "weight": 0.8 },
+      "identity": { "early": 0.7, "late": 0.6, "tol": 0.35, "weight": 2, "atLeast": true },
+      "novelty": { "early": 1, "late": 1, "tol": 1, "weight": 0.6 }
+    }
+  },
+  "spawn": { "min": 6, "max": 12, "cellsPerZone": 90, "minPlayerDist": 7 },
+  "medkits": { "min": 1, "max": 2, "minPlayerDist": 6, "minApart": 8 },
+  "startAmmo": { "kinds": ["shells"], "minDist": 3, "maxDist": 6 },
+  "crates": { "min": 1, "max": 3, "minPlayerDist": 5, "minApart": 5 },
+  "deal": { "fromLevel": 3, "chance": 0.6, "minPlayerDist": 5 },
+  "floorTexts": {
+    "count": 2,
+    "runCells": 9,
+    "minApart": 8,
+    "keys": [
+      "floor.warn1",
+      "floor.warn3",
+      "floor.gag1",
+      "floor.gag2",
+      "floor.gag3",
+      "floor.gag4",
+      "floor.gag5",
+      "floor.gag6",
+      "floor.gag7",
+      "floor.gag8",
+      "floor.gag9",
+      "floor.gag10",
+      "floor.gag11",
+      "floor.gag12"
+    ]
+  },
+  "layouts": {
+    "door": { "min": 2, "max": 3 },
+    "pillars": {
+      "sizes": [
+        [1, 1],
+        [2, 1],
+        [1, 2],
+        [2, 2],
+        [2, 3],
+        [3, 2]
+      ],
+      "cellsPerBlockSparse": 60,
+      "cellsPerBlockDense": 32,
+      "gridStepX": [5, 7],
+      "gridStepY": [4, 5]
+    },
+    "cross": { "marginX": 4, "marginY": 3, "gap": [2, 3], "plaza": [2, 3], "diagGap": 4 },
+    "rooms": { "jitterX": 3, "furniture": [2, 5] },
+    "ring": {
+      "blockW": [0.36, 0.5],
+      "blockH": [0.3, 0.44],
+      "hollowW": [0.5, 0.6],
+      "hollowH": [0.5, 0.56],
+      "hollowDoor": 3,
+      "twinMargin": 4,
+      "twinAlley": [3, 4],
+      "twinH": [0.34, 0.46]
+    },
+    "lanes": { "barMargin": 4, "threeBarsFromH": 22, "cellsPerBaffle": 9, "baffleGap": [3, 4], "baffleDoorChance": 0.5 }
+  }
+}

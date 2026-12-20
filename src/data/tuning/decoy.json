@@ -1,0 +1,9 @@
+{
+  "seconds": 4,
+  "rechargeKills": 12,
+  "range": 150,
+  "radius": 7,
+  "pulseRadius": 64,
+  "pulseKnock": 550,
+  "beat": 0.8
+}

@@ -1,0 +1,77 @@
+/* Пауза: затемнение на весь экран, плакат в две колонки (сводка и управление | настройки), кнопки снизу.
+   Настройки (.settings) — общие с главным меню. */
+.pause-ov { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: rgba(13, 10, 20, 0.66); }
+.pause-ov[hidden] { display: none; }
+.pause { position: relative; box-sizing: border-box; width: min(94vw, calc(var(--u) * 76)); max-height: 96vh; overflow-y: auto; padding: 0 calc(var(--u) * 1.3) calc(var(--u) * 0.9); font-size: 1.2em; opacity: 1; animation: pause-in 0.18s ease-out; }
+@keyframes pause-in { from { transform: translateY(calc(var(--u) * 1.2)) scale(0.97); opacity: 0; } }
+.pause-head { display: flex; align-items: center; gap: calc(var(--u) * 1.2); margin: 0 calc(var(--u) * -1.3) calc(var(--u) * 0.4); padding: calc(var(--u) * 0.5) calc(var(--u) * 1.3); background: var(--ink); color: var(--paper); }
+.pause-head b { font: 2.2em/1 'Russo One', sans-serif; letter-spacing: 0.08em; }
+.pause-where { background: var(--yellow); color: var(--ink); padding: 0.15em 0.7em; transform: rotate(-1.5deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pause-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--u) * 1.8); }
+.pause [data-pane][hidden] { display: none; }
+
+/* вкладки: «Лаборатория» (`) и «Сводка и настройки» (Esc); открытая — бумага, слитая с плакатом, лаборатория — жёлтая */
+.pause-tabs { display: flex; gap: calc(var(--u) * 0.4); margin: calc(var(--u) * 0.5) 0 calc(var(--u) * 0.5); border-bottom: calc(var(--u) * 0.2) solid var(--ink); }
+.pause-tabs button { display: flex; align-items: center; gap: 0.45em; font: 1em/1.15 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; color: #6b5d42; background: #e6d6ad; border: calc(var(--u) * 0.2) solid var(--ink); border-bottom: 0; padding: 0.35em 0.9em 0.3em; cursor: pointer; }
+.pause-tabs button:hover { color: var(--ink); }
+.pause-tabs button.on { color: var(--ink); background: var(--paper); box-shadow: 0 calc(var(--u) * 0.2) 0 var(--paper); }
+.pause-tabs button[data-tab='lab'].on { background: var(--yellow); box-shadow: 0 calc(var(--u) * 0.2) 0 var(--yellow); }
+.pause-tabs kbd { font-size: 0.7em; }
+.pause-tabs i { font: 0.75em/1.3 'Russo One', sans-serif; font-style: normal; color: var(--paper); background: var(--red); padding: 0 0.45em; }
+.pause-tabs i:empty { display: none; }
+/* обе вкладки одной высоты: плакат не прыгает при переключении; список чисел прокручивается внутри */
+.pause [data-pane] { box-sizing: border-box; height: min(55vh, calc(var(--u) * 35)); }
+.pause .pause-cols[data-pane] { overflow-y: auto; }
+.pause .hud-label { display: block; font-size: 0.85em; margin: calc(var(--u) * 0.6) 0 calc(var(--u) * 0.35); padding-bottom: 0.1em; border-bottom: calc(var(--u) * 0.18) solid var(--ink); }
+
+/* сводка: четыре числа в рамках, под ними значки улучшений и сделок */
+.pause-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 0.45); }
+.pause-stat { border: calc(var(--u) * 0.18) solid var(--ink); background: #e6d6ad; padding: calc(var(--u) * 0.25) calc(var(--u) * 0.3); text-align: center; min-width: 0; }
+.pause-stat b { display: block; font: 1.45em/1.15 'Russo One', sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pause-stat span { display: block; font-size: 0.68em; color: var(--red); letter-spacing: 0.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pause-chips > div { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 0.3); margin-top: calc(var(--u) * 0.45); font-size: 0.85em; }
+.pause-chips span { font-family: 'Russo One', sans-serif; font-size: 0.85em; color: var(--red); letter-spacing: 0.06em; margin-right: 0.2em; }
+.pause-chips i { font-style: normal; background: var(--ink); color: var(--paper); padding: 0.05em 0.45em; white-space: nowrap; }
+.pause-chips i b { font-family: 'Russo One', sans-serif; color: var(--ink); background: var(--yellow); margin: 0 -0.45em 0 0.45em; padding: 0 0.35em; }
+
+/* таблица управления */
+.pause kbd, .settings kbd { display: inline-block; font: 0.82em/1.25 'Russo One', sans-serif; text-transform: uppercase; color: var(--ink); background: var(--paper); border: calc(var(--u) * 0.15) solid var(--ink); border-bottom-width: calc(var(--u) * 0.3); padding: 0 0.4em; }
+.pause-keys { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+.pause-keys th { width: 1%; text-align: left; white-space: nowrap; font-weight: 400; padding: 0.12em 0.9em 0.12em 0; }
+.pause-keys td { text-transform: none; border-bottom: 1px dotted var(--ink); }
+
+/* настройки: строка «название — сегменты или тумблер» */
+.settings .set-row { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 0.8); margin: calc(var(--u) * 0.4) 0; font-size: 0.9em; }
+.settings .seg { display: flex; flex-shrink: 0; border: calc(var(--u) * 0.18) solid var(--ink); }
+.settings .seg button, .settings .tgl { font: 0.88em/1.2 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; color: #6b5d42; background: #e6d6ad; border: 0; padding: 0.4em 0.75em; cursor: pointer; }
+.settings .seg button + button { border-left: calc(var(--u) * 0.18) solid var(--ink); }
+.settings .seg button.on { background: var(--yellow); color: var(--ink); }
+.settings .tgl { flex-shrink: 0; min-width: 5.5em; border: calc(var(--u) * 0.18) solid var(--ink); }
+.settings .tgl.on { background: var(--yellow); color: var(--ink); }
+.settings .set-note { font-size: 0.72em; text-transform: none; text-align: right; margin: calc(var(--u) * -0.2) 0 calc(var(--u) * 0.5); }
+.settings .set-note.pending { color: var(--red); }
+.settings .set-sub { margin-top: calc(var(--u) * 0.7); }
+.settings .sound-panel label { margin: calc(var(--u) * 0.25) 0; }
+.settings .sound-panel button { margin: calc(var(--u) * 0.2) 0; }
+.settings button:hover { filter: brightness(1.08); }
+
+/* фокус клавиатуры виден всегда: красная рамка поверх соседей */
+.pause button:focus-visible, .settings button:focus-visible, .settings input:focus-visible {
+  outline: calc(var(--u) * 0.3) solid var(--red); outline-offset: calc(var(--u) * 0.1); position: relative; z-index: 1; }
+
+/* кнопки: «Продолжить» жёлтая, «Заново» и «В меню» тушью; взведённая (ждёт второго нажатия) — красная */
+.pause-btns { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: calc(var(--u) * 0.7); margin-top: calc(var(--u) * 0.9); }
+.pause-btns button { font: 1.2em/1.1 'Russo One', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; color: var(--paper); background: var(--ink); border: calc(var(--u) * 0.2) solid var(--ink); padding: 0.45em 0.6em; cursor: pointer; box-shadow: calc(var(--u) * 0.3) calc(var(--u) * 0.3) 0 rgba(0, 0, 0, 0.45); }
+.pause-btns button[data-a='resume'] { background: var(--yellow); color: var(--ink); }
+.pause-btns button:hover { transform: translateY(-2px); }
+.pause-btns button:active { transform: translateY(2px); box-shadow: none; }
+.pause-btns button.armed { background: var(--red); color: var(--paper); font-size: 1em; animation: pause-armed 0.5s ease-in-out infinite alternate; }
+@keyframes pause-armed { to { filter: brightness(1.25); } }
+.pause-btns kbd { margin-left: 0.5em; font-size: 0.62em; vertical-align: 0.2em; }
+.pause-hint { font-size: 0.7em; text-transform: none; text-align: center; margin-top: calc(var(--u) * 0.6); }
+.pause-hint.armed { color: var(--red); font-size: 0.8em; }
+
+@media (max-width: 760px) {
+  .pause-cols { grid-template-columns: 1fr; }
+  .pause-stats { grid-template-columns: repeat(2, 1fr); }
+}

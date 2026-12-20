@@ -1,0 +1,215 @@
+{
+  "size": {
+    "wMin": 110,
+    "wMax": 150,
+    "hMin": 80,
+    "hMax": 110,
+    "wPerLevel": 6,
+    "hPerLevel": 4,
+    "wJitter": 8,
+    "hJitter": 6
+  },
+  "streets": { "perimeter": 3, "main": [5, 4, 4, 3], "minDistrict": 20, "split": [0.38, 0.62], "edgeChance": 0.4 },
+  "districtCount": { "base": 5, "levelsPerExtra": 2, "jitter": 1, "min": 4, "max": 7 },
+  "boss": {
+    "w": [22, 26],
+    "h": [16, 18],
+    "door": 3,
+    "doorMargin": 4,
+    "outerDoorChance": 0.25,
+    "pillars": [2, 4],
+    "pillarSize": 2
+  },
+  "districts": {
+    "alley": [2, 3],
+    "house": {
+      "min": 8,
+      "maxW": [14, 22],
+      "maxH": [10, 16],
+      "layoutMin": [14, 10],
+      "layouts": ["rooms", "rooms", "cross"],
+      "doors": [2, 3],
+      "door": [2, 3],
+      "solidChance": 0.28,
+      "solidPerLevel": 0.03,
+      "solidMax": 0.45
+    },
+    "ruins": {
+      "cellsPerHole": 12,
+      "hole": [2, 4],
+      "cornerChance": 0.6,
+      "corner": [3, 6],
+      "breaches": [1, 3],
+      "rubble": [2, 5],
+      "rubbleSizes": [
+        [1, 1],
+        [2, 1],
+        [1, 2],
+        [2, 2]
+      ]
+    },
+    "factory": { "hallSpan": 15, "gap": 3, "gate": 4, "sideDoors": [1, 2] },
+    "market": {
+      "stalls": [
+        [3, 2],
+        [4, 2],
+        [2, 2],
+        [3, 1]
+      ],
+      "aisleAlong": [2, 3],
+      "aisleAcross": [3, 4],
+      "margin": 2,
+      "gapChance": 0.12,
+      "plazaFrac": 0.3,
+      "plazaFromSide": 26
+    },
+    "yard": { "thickness": [3, 5], "arches": [2, 4], "arch": [3, 4], "courtMin": [14, 10] },
+    "park": {
+      "cellsPerTree": 55,
+      "sizes": [
+        [1, 1],
+        [1, 1],
+        [2, 2],
+        [2, 1]
+      ],
+      "pondChance": 0.5,
+      "pond": [4, 7]
+    }
+  },
+  "barricades": { "base": 2, "perLevel": 1, "max": 8, "thickness": 2, "minStreet": 12 },
+  "limits": { "maxSealedFrac": 0.15, "minPathFrac": 0.42 },
+  "key": { "farFrac": 0.7 },
+  "weather": {
+    "fromLevel": 2,
+    "kinds": ["clear", "fog", "curfew", "fair", "rain"],
+    "cratesAdd": { "clear": 0, "fog": 0, "curfew": 3, "fair": 5, "rain": 0 },
+    "dealsMin": { "clear": 1, "fog": 1, "curfew": 1, "fair": 2, "rain": 1 }
+  },
+  "goals": {
+    "fromLevel": { "key": 1, "halves": 2, "carrier": 3, "switches": 4 },
+    "minApart": 16,
+    "minStartDist": 14
+  },
+  "start": { "farFrac": 0.85, "minDoorDist": 12 },
+  "signs": { "spacing": [15, 25], "minApart": 12, "minTargetDist": 8, "lookahead": 6 },
+  "crates": { "min": 8, "max": 16, "minStartDist": 8, "minApart": 9 },
+  "looseBarrels": { "count": [2, 4], "minStartDist": 12, "minDoorDist": 8, "minApart": 18, "poiPad": 2 },
+  "deals": { "secondFromLevel": 3, "secondChance": 0.6, "minStartDist": 15, "minApart": 30 },
+  "medkits": { "min": 4, "max": 7, "minStartDist": 12, "minApart": 20, "doorDist": [3, 8] },
+  "ammo": {
+    "kinds": ["shells", "uziAmmo"],
+    "min": 6,
+    "max": 10,
+    "minApart": 14,
+    "startKinds": ["shells"],
+    "startDist": [3, 6]
+  },
+  "spawn": { "tile": 12, "minStartDist": 10 },
+  "pois": {
+    "count": { "base": 6, "levelsPerExtra": 2, "jitter": 1, "min": 6, "max": 10 },
+    "kinds": { "base": 4, "levelsPerExtra": 3, "jitter": 2, "min": 4, "max": 8 },
+    "fromLevel": {
+      "barrels": 1,
+      "slime": 1,
+      "nest": 1,
+      "vault": 1,
+      "ambush": 1,
+      "roulette": 1,
+      "courier": 1,
+      "mines": 2,
+      "shortcut": 2,
+      "siren": 3,
+      "dark": 3,
+      "warden": 4
+    },
+    "maxPerCity": {
+      "barrels": 3,
+      "slime": 2,
+      "nest": 2,
+      "vault": 1,
+      "ambush": 2,
+      "roulette": 1,
+      "courier": 1,
+      "mines": 2,
+      "shortcut": 1,
+      "siren": 2,
+      "dark": 1,
+      "warden": 1
+    },
+    "rotation": ["barrels", "slime", "nest", "vault", "roulette"],
+    "minApart": 13,
+    "minStartDist": 9,
+    "minKeyDist": 5,
+    "minDoorDist": 7,
+    "candidates": 8,
+    "routeNear": 3,
+    "maxLane": 5,
+    "noticeDist": 5,
+    "plateSeconds": 3.2,
+    "barrels": { "count": [2, 4], "hp": 18, "fuse": 0.7 },
+    "slime": { "blobs": [4, 6], "r": [18, 28], "spread": 26, "mul": 0.6, "spitterDist": [6, 10], "spittersMax": 2, "levelsPerSpitter": 3 },
+    "nest": {
+      "hpMul": 4,
+      "interval": 2.5,
+      "range": 150,
+      "cap": 4,
+      "budgetMul": 1.5,
+      "score": 150,
+      "indoorChance": 0.6,
+      "kinds": ["shambler", "shambler", "runner"]
+    },
+    "vault": {
+      "fuses": [2, 3],
+      "fuseHp": 40,
+      "fuseDist": [4, 11],
+      "fuseApart": 4,
+      "loot": ["medkit", "shells", "uziAmmo", "shells"],
+      "score": 80,
+      "alarmSeconds": 6
+    },
+    "ambush": {
+      "maxDoors": 10,
+      "minSide": 8,
+      "maxArea": 260,
+      "seconds": 14,
+      "pack": 4,
+      "packPerLevel": 1,
+      "packMax": 9,
+      "spawnMinDist": 44,
+      "loot": ["shells", "uziAmmo", "medkit"],
+      "score": 120
+    },
+    "roulette": {
+      "cost": 40,
+      "spins": 3,
+      "spinSeconds": 1.1,
+      "range": 28,
+      "weights": { "shells": 22, "uziAmmo": 22, "medkit": 18, "clown": 16, "jackpot": 8, "nothing": 14 },
+      "jackpotMul": 5,
+      "clowns": 3
+    },
+    "mines": { "length": [4, 6], "minLane": 3, "density": 0.6, "trigger": 9, "fuse": 0.55, "activeDist": 320 },
+    "shortcut": { "minSaving": 12, "hp": 30, "samples": 14, "score": 30 },
+    "courier": {
+      "wake": 250,
+      "alert": 110,
+      "speedMul": 0.85,
+      "hpMul": 2,
+      "score": 150,
+      "minStartDist": 20,
+      "loot": ["shells", "uziAmmo", "medkit", "uziAmmo"]
+    },
+    "siren": { "seconds": 12, "hp": 40, "score": 40, "minLane": 3 },
+    "dark": { "lanternSeconds": 25, "loot": ["medkit", "shells", "uziAmmo"], "lootApart": 7 },
+    "warden": { "wake": 250, "hpMul": 4, "score": 200, "keyDist": [8, 28], "loot": ["medkit", "shells", "shells", "uziAmmo"] }
+  },
+  "markings": {
+    "zebraDepth": 2,
+    "dashStep": 8,
+    "dashLen": 2,
+    "doorText": "floor.warn2",
+    "texts": [4, 7],
+    "textRun": 9,
+    "textApart": 24
+  }
+}

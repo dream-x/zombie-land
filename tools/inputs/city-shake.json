@@ -1,0 +1,6 @@
+[
+  {"t": 0.05, "eval": "window.__GAME__.shake(1)"},
+  {"t": 0.3, "key": "Enter"},
+  {"t": 0.6, "key": "KeyK"},
+  {"t": 0.8, "key": "KeyD", "hold": 1.2}
+]

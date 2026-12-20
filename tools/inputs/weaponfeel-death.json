@@ -1,0 +1,5 @@
+[
+  {"t": 0.1, "eval": "window.__GAME__.spawn('runner', 8); window.__GAME__.spawn('fatty', 4)"},
+  {"t": 1.5, "eval": "window.__GAME__.spawn('runner', 8); window.__GAME__.spawn('fatty', 4)"},
+  {"t": 3.0, "eval": "window.__GAME__.spawn('fatty', 4)"}
+]

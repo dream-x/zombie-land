@@ -1,0 +1,9 @@
+{
+  "percent": { "express": 35, "glass": 30, "silent": 45, "salvage": 25, "sweep": 30 },
+  "express": { "base": 35, "secondsPerCell": 0.33, "extraPart": 22, "carrier": 12 },
+  "glass": 92,
+  "salvage": 3,
+  "sweep": 18,
+  "chainStep": 5,
+  "chainCap": 15
+}

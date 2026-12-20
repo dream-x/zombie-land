@@ -1,0 +1,8 @@
+{
+  "pickupRadius": 10,
+  "crowbarAmmoChance": 0.6,
+  "shells": 4,
+  "uziAmmo": 20,
+  "medkitHeal": 25,
+  "magnetSpeed": 160
+}

@@ -1,0 +1,4 @@
+[
+  {"t": 0.3, "key": "Digit1"},
+  {"t": 0.5, "eval": "(()=>{const G=window.__GAME__,s=G.city(),w=s.world,p=s.plan.pois.find(q=>q.kind==='vault'),st=s.pois.list[p.id];setInterval(()=>{const f=w.props.filter(q=>q.poi===p.id&&q.kind==='fuse');if(f.length)G.botHit(f[0].x,f[0].y);else G.bot(p.x+8,p.y+8)},250)})()"}
+]

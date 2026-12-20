@@ -1,0 +1,19 @@
+{
+  "flash": 0.05,
+  "flashGap": 0.1,
+  "hitTraumaMul": 0.6,
+  "spawnTrauma": 0.6,
+  "phaseStop": 0.18,
+  "phaseTrauma": 1,
+  "stunStop": 0.08,
+  "stunTrauma": 0.9,
+  "waveStop": 0.05,
+  "waveTrauma": 0.8,
+  "mineTrauma": 0.35,
+  "deathStop": 0.28,
+  "miniDeathStop": 0.08,
+  "deathTrauma": 1,
+  "zoneFill": 0.14,
+  "zoneFillFull": 0.36,
+  "zoneLine": 0.85
+}

@@ -1,0 +1,21 @@
+.decoy-button {
+  background: var(--ink); color: var(--paper); border: 2px solid var(--paper);
+  font: 1.12em 'Russo One', sans-serif; text-transform: uppercase; box-shadow: .2em .2em 0 #120b18aa;
+  padding: .35em .6em; display: flex; align-items: center; gap: .55em;
+  cursor: pointer; touch-action: manipulation;
+}
+#ui > .decoy-button { position: absolute; bottom: calc(var(--u) * 1.2); right: calc(var(--u) * 1.2); }
+.decoy-button[hidden] { display: none; }
+.decoy-button kbd { color: var(--ink); background: var(--paper); font: inherit; padding: 0 .25em; }
+.decoy-button b { font-weight: 400; }
+.decoy-button span { color: var(--yellow); }
+.decoy-button[data-state="active"] { background: #991759; }
+.decoy-button:disabled { cursor: default; }
+.decoy-button[data-state="empty"] { opacity: .8; }
+#touch .tbtns .decoy-button {
+  padding: 0; gap: 1px; border-radius: 9px; flex-direction: column; justify-content: center;
+  font-size: 13px; width: 61px; background: var(--ink); color: var(--paper);
+}
+#touch .decoy-button b { font-size: 9px; }
+#touch .decoy-button[data-state="ready"] { border-color: var(--yellow); }
+#touch .decoy-button[data-state="active"] { background: #991759; }

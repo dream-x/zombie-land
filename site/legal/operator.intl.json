@@ -1,0 +1,17 @@
+{
+  "name": "[[ОПЕРАТОР: legal name of the controller — person or company]]",
+  "legalId": "[[ОПЕРАТОР: company / registration number, if any]]",
+  "address": "[[ОПЕРАТОР: postal address]]",
+  "email": "[[ОПЕРАТОР: contact email for privacy requests]]",
+  "country": "[[ОПЕРАТОР: country of establishment and governing law]]",
+  "dataCountry": "[[ОПЕРАТОР: country where the server and database are hosted]]",
+  "hosting": "[[ОПЕРАТОР: hosting provider and its country]]",
+  "mail": "[[ОПЕРАТОР: email delivery provider and its country]]",
+  "representative": "[[ОПЕРАТОР: EU/UK representative under GDPR Art. 27, or why one is not needed]]",
+  "siteUrl": "https://zombiezavod.lol",
+  "minAge": "[[ОПЕРАТОР: minimum age for an account without parental consent (e.g. 13 or 16) — decide with a lawyer]]",
+  "backups": "[[ОПЕРАТОР: how long database backups are kept]]",
+  "authority": "[[ОПЕРАТОР: data protection authority you can complain to (depends on where the operator is established)]]",
+  "logs": "[[ОПЕРАТОР: whether the reverse proxy / hosting keeps access logs with IP addresses, and for how long]]",
+  "transfers": "[[ОПЕРАТОР: transfers outside the EEA/UK, if any, and the safeguard used (adequacy decision, standard contractual clauses) — or “none”]]"
+}

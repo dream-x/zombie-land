@@ -1,0 +1,11 @@
+[
+  {"t": 0.4, "key": "Enter"},
+  {"t": 0.6, "eval": "(()=>{const G=window.__GAME__,s=G.city(),l=G.lamps()[0];s.world.player.x=(Math.floor(l.x/16)+0.5)*16;s.world.player.y=(Math.floor(l.y/16)+0.5)*16;s.world.zombies.length=0})()"},
+  {"t": 0.8, "key": "KeyS", "hold": 0.9},
+  {"t": 1.8, "click": [900, 640]},
+  {"t": 2.6, "eval": "(()=>{const G=window.__GAME__,s=G.city(),l=G.lamps()[1];s.world.player.x=(Math.floor(l.x/16)+0.5)*16;s.world.player.y=(Math.floor(l.y/16)+0.5)*16;s.world.zombies.length=0})()"},
+  {"t": 2.8, "key": "KeyS", "hold": 0.9},
+  {"t": 3.8, "click": [500, 80]},
+  {"t": 4.4, "key": "Digit2"},
+  {"t": 4.6, "click": [900, 360]}
+]

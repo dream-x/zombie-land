@@ -1,0 +1,8 @@
+{
+  "share": 0.12,
+  "backMul": 3,
+  "backArcDeg": 120,
+  "min": 0.1,
+  "intactAt": 0.9,
+  "intactMul": 1.25
+}

@@ -1,0 +1,6 @@
+[
+  {"t": 0.3, "key": "KeyK"},
+  {"t": 0.4, "eval": "window.__GAME__.botHit(window.__GAME__.goal().x, window.__GAME__.goal().y)"},
+  {"t": 2.6, "eval": "window.__GAME__.bot(null)"},
+  {"t": 2.7, "key": "KeyT"}
+]

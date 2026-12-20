@@ -1,0 +1,94 @@
+/* Слева накладная, справа отрывные талоны диспетчера. */
+.city-poster.dispatch-sheet {
+  width: min(67vw, calc(var(--u) * 62));
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  background: var(--paper);
+  transform: translate(-50%,-50%) rotate(-0.75deg);
+  box-shadow: .45em .5em 0 #090512a8;
+  opacity: 1;
+  z-index: 3;
+}
+.city-poster.dispatch-sheet[hidden] { display: none; }
+.dispatch-waybill { min-width: 0; padding: 0 calc(var(--u) * .8) .7em; align-self: stretch; }
+.dispatch-waybill .end-title { padding: .42em .55em; font-size: 1.28em; }
+.dispatch { padding: .72em; background: #e2d0aa; border-left: 2px dashed #7c6a4e; display: flex; flex-direction: column; justify-content: center; gap: .6em; }
+.dispatch-title { font: 1.06em 'Russo One', sans-serif; letter-spacing: .055em; }
+.dispatch-offer, .dispatch-drive {
+  font: inherit; color: var(--ink); background: var(--paper); border: .14em solid var(--ink);
+  text-align: left; cursor: pointer; pointer-events: auto; touch-action: manipulation;
+  box-shadow: .16em .18em 0 var(--ink);
+}
+.dispatch-offer {
+  padding: 0; display: grid; grid-template-columns: 3em 1fr auto;
+  gap: .55em; align-items: center; min-height: max(4.5em, 48px);
+}
+.dispatch-icon { display: grid; place-items: center; align-self: stretch; background: var(--yellow); border-right: .13em dashed var(--ink); }
+.dispatch-icon svg { width: 2.15em; height: 2.15em; }
+.dispatch-offer b, .dispatch-offer strong, .dispatch-drive { font: 1.02em 'Russo One', sans-serif; text-transform: uppercase; }
+.dispatch-offer b { display: block; padding: .42em 0 .1em; }
+.dispatch-offer kbd { font: inherit; font-size: .85em; background: var(--ink); color: var(--paper); padding: .05em .26em; margin-right: .4em; }
+.dispatch-offer strong { color: #b51a20; padding-right: .46em; font-size: 1.22em; transform: rotate(-6deg); }
+.dispatch-offer small { display: block; font-size: 1em; line-height: 1.1; padding-bottom: .48em; }
+.dispatch .dispatch-title::before { content: ''; display: inline-block; background: repeating-linear-gradient(120deg,var(--ink) 0 3px,transparent 3px 6px); width: 1.45em; height: .86em; margin-right: .45em; }
+.dispatch p { font-size: .94em; line-height: 1.1; margin: 0; letter-spacing: normal; }
+.dispatch-drive { width: 100%; padding: .55em; background: var(--ink); color: var(--paper); text-align: center; margin: .55em 0 0; min-height: 36px; }
+.dispatch-drive kbd { font: inherit; color: var(--yellow); margin-right: .6em; }
+.dispatch-offer:is(:hover,:focus-visible), .dispatch-drive:is(:hover,:focus-visible) { background: var(--yellow); color: var(--ink); outline: 2px solid var(--red); }
+.dispatch-drive:is(:hover,:focus-visible) kbd { color: var(--ink); }
+.dispatch-offer:active, .dispatch-drive:active { transform: translate(.15em,.15em); box-shadow: none; }
+.dispatch-track { border-top: 1px dashed var(--ink); margin-top: .5em; padding: .32em .22em; display: flex; gap: .4em; align-items: center; background: var(--yellow); font: .9em 'Russo One', sans-serif; }
+.dispatch-track[hidden] { display: none; }
+.dispatch-track svg { width: 1.35em; height: 1.35em; }
+.dispatch-track strong { margin-left: auto; white-space: nowrap; }
+.dispatch-track[data-status="met"] { background: #a4e55c; }
+.dispatch-track[data-status="failed"] { background: #d3bda5; }
+.dispatch-track[data-status="failed"] span { text-decoration: line-through; }
+.dispatch-track[data-status="failed"] strong { color: #a7181c; }
+.dispatch-result { font: .98em 'Russo One', sans-serif; background: var(--yellow); padding: .35em .5em; }
+.dispatch-result.failed { background: var(--red); color: var(--paper); }
+@media (max-height: 540px), (max-width: 860px) {
+  .city-poster.dispatch-sheet { width: min(88vw, 680px); font-size: clamp(11px, 3.2vh, 14px); top: 50%; }
+  .dispatch-sheet .dispatch-waybill { font-size: .95em; }
+  body:has(.dispatch-sheet:not([hidden])) :is(.hud,.tbtns) { display:none !important; }
+  body:has(.dispatch-sheet:not([hidden])) .gym-help { left: 50%; transform: translateX(-50%); bottom: .4em; width: min(94vw, 660px); text-align: center; font-size: 10px; }
+  body:has(.dispatch-sheet:not([hidden])) .gym-help :is(b,div:nth-of-type(2),div:nth-of-type(4)) { display: none; }
+  .dispatch-sheet .dispatch-drive { box-sizing: border-box; min-height: 42px; margin: .45em 0 0; }
+}
+@media (max-height: 540px) {
+  .city-poster.dispatch-sheet { top: 44%; max-height: 83vh; overflow-y: auto; pointer-events: auto !important; }
+}
+
+/* Печати остаются в книжке после закрытия смены. */
+.stamp-book { margin-top: .9em; }
+.seals { display: grid; grid-template-columns: repeat(5,1fr); gap: .35em; }
+.seal { color: #675c4d; display: grid; justify-items: center; padding: .5em 0; gap: .24em; border: 1px dashed #948976; }
+.seal svg { width: 2em; opacity: .46; }
+.seal span { font-size: .72em; }
+.seal.issued { color: #b51a20; box-shadow: inset 0 0 0 .11em currentColor; border: .2em double; transform: rotate(-3deg); }
+.seal.issued:nth-child(even) { transform: rotate(4deg); }
+.seal.issued svg { opacity: 1; }
+.stamp-book p { font-size: .9em; text-transform: none; margin: .45em 0; }
+.shift-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .55em; margin: .7em 0 .15em; }
+.shift-action {
+  pointer-events: auto; cursor: pointer; touch-action: manipulation;
+  background: var(--ink); color: var(--paper); border: .15em solid var(--ink);
+  text-transform: uppercase; font: .96em 'Russo One', sans-serif;
+  padding: .55em .2em; margin: 0; box-shadow: .14em .14em 0 #0005;
+}
+.shift-action kbd { color: var(--yellow); font: inherit; margin-right: .55em; }
+.shift-action:nth-child(2) { background: var(--paper); color: var(--ink); }
+.shift-action:nth-child(2) kbd { color: #b51a20; }
+.shift-action:is(:hover,:focus-visible) { background: var(--yellow); color: var(--ink); }
+.shift-action:is(:hover,:focus-visible) kbd { color: var(--ink); }
+.city-poster:is(.dead,.closed,.cleared) { z-index: 3; }
+.city-poster.closed .end-title { background: var(--ink); }
+.city-poster.closed .city-stamp { margin-top: .2em; }
+.shift-total { display: flex; justify-content: space-between; align-items: center; padding: .75em .4em; border-block: 2px dashed var(--ink); margin-top: .6em; }
+.shift-total b { font: 2.3em/1 'Russo One', sans-serif; display: block; }
+.shift-total i { font: 1.15em 'Russo One', sans-serif; color: #b51a20; padding: .3em .6em; border: .23em double; transform: rotate(-8deg); }
+@media (max-height: 540px) {
+  .city-poster:is(.cleared,.closed,.dead) { top: 50%; max-height: 89vh; overflow-y: auto; pointer-events: auto !important; width: min(60vw, 450px); font-size: clamp(11px,3.2vh,14px); }
+  body:has(.city-poster:not([hidden])) #touch .tbtns { display: none; }
+}

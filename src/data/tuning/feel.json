@@ -1,0 +1,131 @@
+{
+  "crowbar": {
+    "hitStop": 0.085,
+    "trauma": 0.5,
+    "kick": 3.5,
+    "flash": 0.13,
+    "killFling": 300
+  },
+  "shotgun": {
+    "hitStop": 0.035,
+    "trauma": 0.12,
+    "kick": 0,
+    "flash": 0.1,
+    "killFling": 240
+  },
+  "uzi": {
+    "hitStop": 0,
+    "trauma": 0.05,
+    "kick": 0,
+    "flash": 0.08,
+    "killFling": 90
+  },
+  "grenade": {
+    "hitStop": 0,
+    "trauma": 0,
+    "kick": 0,
+    "flash": 0.13,
+    "killFling": 320
+  },
+  "crate": {
+    "hitShake": 0.12,
+    "hitShakePx": 3,
+    "openStop": 0.06,
+    "openTrauma": 0.35,
+    "labelSeconds": 0.8,
+    "labelRise": 16,
+    "blastStop": 0.09,
+    "blastTrauma": 1,
+    "blastFlash": 0.25
+  },
+  "killStop": {
+    "normal": 0.03,
+    "fatty": 0.12
+  },
+  "hitScale": 1.35,
+  "crowdHalo": {
+    "from": 10,
+    "min": 0.3
+  },
+  "recoil": {
+    "shotgun": 6,
+    "uzi": 2,
+    "back": 22,
+    "tiltShotgun": 0.3,
+    "tiltUzi": 0.1,
+    "body": 0.3
+  },
+  "muzzle": {
+    "shotgun": 0.08,
+    "uzi": 0.045,
+    "frame": 0.03
+  },
+  "shells": {
+    "speedMin": 75,
+    "speedMax": 125,
+    "spin": 16,
+    "hop": 55,
+    "lie": 1.5,
+    "fade": 0.4,
+    "drag": 7,
+    "bounce": 0.5,
+    "gravity": 420
+  },
+  "swingArc": {
+    "alpha": 0.95,
+    "fade": 9
+  },
+  "gibs": {
+    "min": 6,
+    "max": 10,
+    "fattyMul": 1.6,
+    "boss": 26,
+    "miniBoss": 14,
+    "player": 12,
+    "speedMin": 40,
+    "speedMax": 160,
+    "lifeMin": 0.4,
+    "lifeMax": 0.9,
+    "spin": 10,
+    "hop": 70,
+    "drag": 6,
+    "bounce": 0.45,
+    "gravity": 420,
+    "fade": 0.3
+  },
+  "decals": {
+    "fadeEvery": 5,
+    "fadeStep": 0.1
+  },
+  "death": {
+    "time": 0.5,
+    "flash": 0.06,
+    "turn": 1.6,
+    "shrink": 0.3,
+    "drag": 7,
+    "splatAt": 0.15,
+    "playerTime": 0.9,
+    "playerTurn": 1.5
+  },
+  "zombie": {
+    "windupSquash": 0.14,
+    "lungeStretch": 0.18,
+    "lungePx": 3,
+    "lungeTime": 0.18,
+    "rise": 0.35,
+    "bob": 0.05,
+    "gait": 9,
+    "fattyJiggle": 0.07
+  },
+  "walk": {
+    "stride": 22,
+    "bob": 0.04,
+    "lean": 0.07
+  },
+  "slowMo": {
+    "player": 1,
+    "boss": 1,
+    "scale": 0.3,
+    "release": 0.4
+  }
+}

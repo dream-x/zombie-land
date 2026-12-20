@@ -1,0 +1,11 @@
+.boss-bar { left: 50%; top: calc(var(--u) * 1.2); transform: translateX(-50%); width: calc(var(--u) * 30); padding-top: calc(var(--u) * 0.2); text-align: center; pointer-events: none !important; }
+.boss-bar[hidden] { display: none; }
+.boss-name { font-family: 'Russo One', sans-serif; color: var(--red); font-size: 1.3em; line-height: 1.1; letter-spacing: 0.04em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.boss-sub { font-size: 0.85em; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.boss-sub:empty { display: none; }
+.boss-hp { position: relative; height: calc(var(--u) * 1.1); border: calc(var(--u) * 0.15) solid var(--ink); margin: calc(var(--u) * 0.25) 0 calc(var(--u) * 0.15); background: repeating-linear-gradient(-45deg, #d9caa3 0 4px, var(--paper) 4px 8px); }
+.boss-hp-fill { height: 100%; background: var(--red); }
+.boss-hp i { position: absolute; top: 0; bottom: 0; width: calc(var(--u) * 0.18); background: var(--ink); }
+.boss-hp i[hidden] { display: none; }
+.boss-down { left: 50%; top: 36%; transform: translate(-50%, -50%) rotate(-4deg); background: var(--yellow); color: var(--ink); font-family: 'Russo One', sans-serif; font-size: 1.8em; pointer-events: none !important; }
+.boss-down[hidden] { display: none; }

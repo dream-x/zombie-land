@@ -1,0 +1,12 @@
+[
+  {"t": 0.05, "eval": "window.__GAME__.autoAim = true"},
+  {"t": 0.1, "keydown": "Space"},
+  {"t": 0.1, "key": "KeyD", "hold": 1.2},
+  {"t": 1.0, "eval": "window.__GAME__.spawn('shambler', 6); window.__GAME__.spawn('runner', 3)"},
+  {"t": 2.6, "key": "Digit2"},
+  {"t": 2.7, "eval": "window.__GAME__.spawn('fatty', 1); window.__GAME__.spawn('spitter', 2)"},
+  {"t": 4.6, "key": "Digit3"},
+  {"t": 4.7, "eval": "window.__GAME__.spawn('shambler', 8)"},
+  {"t": 6.4, "key": "Digit1"},
+  {"t": 6.5, "key": "KeyA", "hold": 1.0}
+]

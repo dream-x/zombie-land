@@ -1,0 +1,8 @@
+[
+  {"t": 0.05, "eval": "window.__GAME__.autoAim = true"},
+  {"t": 2.2, "eval": "{ const s = window.__GAME__.city(); s.world.player.x = s.plan.key.x; s.world.player.y = s.plan.key.y; }"},
+  {"t": 2.6, "keydown": "Space"},
+  {"t": 3.0, "key": "KeyS", "hold": 1.5},
+  {"t": 5.0, "key": "KeyD", "hold": 1.5},
+  {"t": 7.0, "key": "KeyW", "hold": 1.5}
+]

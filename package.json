@@ -1,0 +1,45 @@
+{
+  "name": "zombie-land",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:mock": "VITE_MOCK_API=1 vite",
+    "dev:mock:ru": "VITE_REGION=ru VITE_MOCK_API=1 vite",
+    "build": "tsc && vite build",
+    "build:intl": "tsc && VITE_REGION=intl vite build --outDir dist-intl",
+    "build:ru": "tsc && VITE_REGION=ru vite build --outDir dist-ru",
+    "release:intl": "VITE_RELEASE=1 npm run build:intl",
+    "release:ru": "VITE_RELEASE=1 npm run build:ru",
+    "preview": "vite preview",
+    "preview:mock": "VITE_MOCK_API=1 vite preview",
+    "test": "tsc --noEmit && vitest run",
+    "lint": "eslint src site server tests",
+    "capture": "node tools/capture.mjs",
+    "test:full": "tsc --noEmit && VITE_FULL=1 vitest run",
+    "check": "npm run typecheck && npm run lint && vitest run && npm run server:test",
+    "smoke": "npm run build && node tools/smoke.mjs",
+    "touch": "npm run build && node tools/touch-check.mjs",
+    "verify": "npm run check && npm run smoke && node tools/touch-check.mjs",
+    "server": "node --env-file-if-exists=server/.env server/index.ts",
+    "server:test": "node --test \"tests/server/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.1.2",
+    "eslint": "^10.14.0",
+    "playwright": "^1.65.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.72.2",
+    "vite": "^8.3.6",
+    "vitest": "^5.1.0"
+  },
+  "dependencies": {
+    "@fontsource/pt-sans-narrow": "^5.3.0",
+    "@fontsource/russo-one": "^5.3.0",
+    "phaser": "^4.2.1"
+  }
+}

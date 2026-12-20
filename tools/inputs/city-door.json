@@ -1,0 +1,6 @@
+[
+  {"t": 0.05, "eval": "window.__GAME__.autoAim = true"},
+  {"t": 0.3, "key": "Enter"},
+  {"t": 1.0, "eval": "{ const s = window.__GAME__.city(); const b = s.plan.bossArena, d = s.plan.bossDoor, p = s.world.player; const dx = (d.x - b.center.x) / b.w, dy = (d.y - b.center.y) / b.h; if (Math.abs(dx) > Math.abs(dy)) { p.x = d.x + Math.sign(dx) * 60; p.y = d.y; } else { p.x = d.x; p.y = d.y + Math.sign(dy) * 60; } }"},
+  {"t": 2.5, "eval": "{ const s = window.__GAME__.city(); const d = s.plan.bossDoor, p = s.world.player; p.x = d.x + (p.x - d.x) * 0.45; p.y = d.y + (p.y - d.y) * 0.45; }"}
+]

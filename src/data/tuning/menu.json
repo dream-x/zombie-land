@@ -1,0 +1,28 @@
+{
+  "backdrop": {
+    "fps": 30,
+    "width": 400,
+    "zombies": 16,
+    "weights": { "shambler": 6, "runner": 3, "fatty": 2, "spitter": 2 },
+    "speed": { "shambler": 13, "runner": 30, "fatty": 9, "spitter": 12 },
+    "wander": 0.9,
+    "heroPathX": 0.36,
+    "heroPathY": 0.32,
+    "heroPace": 0.11,
+    "range": 95,
+    "reload": 0.85,
+    "flash": 0.08,
+    "dark": 0.4,
+    "lightRadius": 60,
+    "coneLength": 150,
+    "coneHalfDeg": 24,
+    "blots": 40
+  },
+  "minis": {
+    "bob": 0.05,
+    "sway": 0.16,
+    "swapSeconds": 2.6,
+    "fill": 0.78,
+    "heroFill": 0.92
+  }
+}

@@ -1,0 +1,4 @@
+[
+  {"t": 0.3, "key": "Digit1"},
+  {"t": 0.5, "eval": "(()=>{const G=window.__GAME__,s=G.city(),w=s.world,p=s.plan.pois.find(q=>q.kind==='shortcut'),st=s.pois.list[p.id];G.botHit(p.x,p.y);setInterval(()=>{if(st.state==='done')G.bot(p.x-p.data.nx*64,p.y-p.data.ny*64)},250)})()"}
+]
